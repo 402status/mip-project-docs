@@ -1,3 +1,96 @@
+commit db5e17be61cb8b5158e17bc1d590bb8641f075c7
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Tue Dec 1 17:01:41 2026 +0100
+
+    MIP-13 MIP-14 Zapracovanie pripomienok z recenzie a kontrola stylu
+    
+    - diagramy architektury a priebehu zosuladene s textom (bez spatnej vazby agentovi, kontrolor rozsahu, overenie po skonceni behu)
+    - metodika: pravidla pocitania nalezov, FDR, limity behu, ZAP ako referencia, statisticke testy
+    - nove zdroje CVE-Bench, AutoPenBench, BountyBench a tabulka porovnania benchmarkov
+    - VV-F: ukazovatele cielov a dopadu, sprava dat, rizika, zdovodnenie rozpoctu, pilotne experimenty
+    - VV-C: rozpocet rozlozeny podla aktivit, nepriame naklady 15 %
+    - jazykova a stylisticka uprava, pomlcky nahradene spojovnikom
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 905de876d259366322606ad452f9ee4426491a16
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Tue Dec 1 17:01:10 2026 +0100
+
+    MIP-10 MIP-11 Finalna verzia clanku a formularov VV-A az VV-F
+
+commit 69a0ce0ead0d78a3946b808acf32c25521e8365b
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Tue Dec 1 17:01:10 2026 +0100
+
+    MIP-15 Slajdy prezentacie (LaTeX, PDF), diagram ciest klienta a tabulka experimentu
+
+commit b16dfe909679b439799952bce1fe2fac2941c798
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:09:18 2026 +0100
+
+    MIP-21 Uprava dlzky sprintu vo VV-F
+
+commit c7175c6964e185ee81d6ee14e9f805156f8df0ff
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:09:00 2026 +0100
+
+    Delete formulare/vv-f.pdf
+
+commit d4f18fe820a7bb5cd08019663b637833444c1199
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:07:22 2026 +0100
+
+    MIP-21 Uprava dlzky sprintu vo VV-F
+
+commit 354df66b865ef727ab7aad61c42f724024c41469
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:06:20 2026 +0100
+
+    MIP-18 Zosuladenie anotacie VV-A1-09 so zameranim, anglicka anotacia
+
+commit 51933c0bb5ecea640380d12ba1cf7e877f1c0dfb
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:05:53 2026 +0100
+
+    Delete formulare/vv-a-e.pdf
+
+commit 7415ad930b53ef43b4e13588de1b87714dab6852
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:05:15 2026 +0100
+
+    MIP-18 Zosuladenie anotacie VV-A1-09 so zameranim, anglicka anotacia
+
+commit 1d3fcf97b48609437ee486b85ae1e09f9517bb1f
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 21:00:41 2026 +0100
+
+    MIP-9 Doplnenie zaveru clanku a aktualizacia datumu
+
+commit fecb8237c2bee81b3a2fe6ef1d01f7115c5fecd6
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 20:59:31 2026 +0100
+
+    Delete clanok/clanok.pdf
+
+commit 8443a2c5f04ab0da99760de17bd481b94d4ea8ec
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 20:42:35 2026 +0100
+
+    MIP-14 Oprava velkych pismen v nazvoch zdrojov
+
+commit 3faae7dda6287cd3c1731debc802ec5f7550f518
+Author: feader <92216478+feader02@users.noreply.github.com>
+Date:   Sun Nov 1 20:40:58 2026 +0100
+
+    MIP-9 Doplnenie zaveru clanku a aktualizacia datumu
+
+commit e1a3ef62267fdead9cfb9beb243a36a1b8a27f6f
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Sun Nov 1 19:12:22 2026 +0100
+
+    MIP-24 Aktualizacia git_log.txt
+
 commit 95c8cba346c10df3cd249b6eeb4e501b9dd4fe15
 Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
 Date:   Sun Nov 1 19:12:22 2026 +0100

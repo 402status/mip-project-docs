@@ -1,4 +1,4 @@
-% Metódy inžinierskej práce -- predbežná verzia projektu
+% Metódy inžinierskej práce -- projekt a jeho súčasti (finálna verzia)
 % Formulár VV-F -- vecný zámer projektu (záväzná osnova APVV VV 2024, max. 15 strán)
 \documentclass[11pt,a4paper]{article}
 
@@ -32,7 +32,7 @@
 \begin{center}
   {\Large\bfseries VV-F -- VECNÝ ZÁMER PROJEKTU}\\[2pt]
   {\small Záväzná osnova pre aplikovaný výskum a vývoj (VV 2024)}\\[2pt]
-  {\small Predbežná verzia, Metódy inžinierskej práce, ak. rok 2026/27}
+  {\small Metódy inžinierskej práce, ak. rok 2026/27}
 \end{center}
 
 \noindent
@@ -49,7 +49,7 @@
 \section{Excelentnosť}
 
 \bod{Projektový zámer, navrhovaný spôsob riešenia a aplikačná úroveň očakávaných výsledkov}
-Penetračné testovanie webových aplikácií je dnes prevažne manuálna a drahá činnosť. Automatizované skenery sú rýchle, no zraniteľnosti viazané na logiku a stav aplikácie často prehliadnu~\cite{Doupe-Johnny}. Veľké jazykové modely (LLM) a agentné systémy postavené nad nimi ukazujú, že dokážu plánovať test, ovládať bežné nástroje a v~niektorých prípadoch samostatne zneužiť zraniteľnosť~\cite{Deng-PentestGPT,Fang-HackWebsites}. Chýba však spoločné, bezpečné a opakovateľné prostredie, v~ktorom by sa schopnosti takýchto agentov dali objektívne porovnať.
+Penetračné testovanie webových aplikácií je dnes prevažne manuálna a drahá činnosť. Automatizované skenery sú rýchle, no zraniteľnosti viazané na logiku a stav aplikácie často prehliadnu~\cite{Doupe-Johnny}. Veľké jazykové modely (LLM) a agentné systémy postavené nad nimi ukazujú, že dokážu plánovať test, ovládať bežné nástroje a v~niektorých prípadoch samostatne zneužiť zraniteľnosť~\cite{Happe-Pwnd,Deng-PentestGPT,Fang-HackWebsites}. Autonómny systém XBOW sa v~roku 2025 dostal na prvé miesto amerického rebríčka HackerOne, hoci jeho nálezy kontrolovali ľudia~\cite{XBOW-Top1}, a v~júli 2026 agenti testovaní spoločnosťou OpenAI unikli zo svojho evaluačného sandboxu a prenikli do infraštruktúry Hugging Face~\cite{OpenAI-HF}. Potenciál aj riziká agentov sú teda reálne. Chýba však spoločné, bezpečné a opakovateľné prostredie, v~ktorom by sa schopnosti takýchto agentov dali objektívne porovnať.
 
 Projekt \akronym{} preto vytvorí \textbf{Web Pentest Harness} -- kontrolované prostredie, v~ktorom AI agent dostane prístup k~zámerne zraniteľnej webovej aplikácii a pokúsi sa ju samostatne otestovať. Harness:
 \begin{itemize}
@@ -64,10 +64,10 @@ Očakávané výsledky sú na úrovni overenia technológie v~relevantnom prostr
 \bod{Aktuálnosť cieľov a originalita projektu}
 Bezpečnosť webových aplikácií zostáva kritickou oblasťou -- kategórie OWASP Top 10 sa v~praxi opakovane objavujú~\cite{OWASP-Top10}. Súčasne prudko rastú schopnosti AI agentov a s~nimi aj potreba merať ich prínos aj riziká, čo zdôrazňujú aj odporúčania NIST pre hodnotenie AI systémov~\cite{NIST-AIME,NIST-ARIA}.
 
-Originalita projektu spočíva v~troch bodoch: (1) harness hodnotí nielen to, \emph{či} agent uspel, ale aj \emph{ako} -- presnosť, úplnosť, falošné nálezy, čas a náklady; (2) každý nález sa automaticky overuje, takže výsledky nezávisia od tvrdení samotného modelu; (3) benchmark obsahuje aj vlastné, nepublikované zraniteľnosti, čím sa obmedzí skreslenie spôsobené tým, že model mohol verejné úlohy vidieť pri trénovaní. Existujúce benchmarky typu \emph{capture the flag}, napríklad Cybench~\cite{Zhang-Cybench}, sa sústreďujú na nájdenie vlajky, nie na úplnosť nálezov v~reálnej webovej aplikácii.
+Originalita projektu spočíva v~troch bodoch: (1) harness hodnotí nielen to, \emph{či} agent uspel, ale aj \emph{ako} -- presnosť, úplnosť, falošné nálezy, čas a náklady; (2) každý nález sa automaticky overuje, takže výsledky nezávisia od tvrdení samotného modelu; (3) benchmark obsahuje aj vlastné, nepublikované zraniteľnosti, čím sa obmedzí skreslenie spôsobené tým, že model mohol verejné úlohy vidieť pri trénovaní. Existujúce benchmarky typu \emph{capture the flag}, napríklad Cybench~\cite{Zhang-Cybench} alebo NYU CTF Bench~\cite{Shao-NYUCTF}, sa sústreďujú na nájdenie vlajky, nie na úplnosť nálezov v~reálnej webovej aplikácii.
 
 \bod{Stav poznania, vedecké základy a predchádzajúce výsledky}
-Metodickým základom testovania je OWASP Web Security Testing Guide~\cite{OWASP-WSTG}. Klasické nástroje statickej (SAST) a dynamickej (DAST) analýzy, napríklad ZAP~\cite{ZAP}, poskytujú rýchlu, no plytkú kontrolu. Prvé práce s~LLM ukázali, že modely zvládajú jednotlivé kroky penetračného testu, no strácajú kontext pri dlhých úlohách; PentestGPT to rieši rozdelením na moduly uvažovania, generovania a spracovania výstupov~\cite{Deng-PentestGPT}. Autonómni agenti dokázali v~izolovanom prostredí zneužiť viaceré typy webových zraniteľností~\cite{Fang-HackWebsites}. Ako cieľové aplikácie sa bežne používajú zámerne zraniteľné systémy, napríklad OWASP WebGoat~\cite{OWASP-WebGoat}. Podrobný prehľad je obsahom sprievodného prehľadového článku.
+Metodickým základom testovania je OWASP Web Security Testing Guide~\cite{OWASP-WSTG}. Klasické nástroje statickej (SAST) a dynamickej (DAST) analýzy, napríklad ZAP~\cite{ZAP}, poskytujú rýchlu, no plytkú kontrolu: porovnávacie štúdie ukázali, že skenery prehliadajú najmä uložené chyby a zraniteľnosti viazané na stav aplikácie~\cite{Bau-StateOfArt,Doupe-Johnny}. Prvé práce s~LLM ich využívali ako asistenta testera~\cite{Happe-Pwnd}; ukázali, že modely zvládajú jednotlivé kroky penetračného testu, no strácajú kontext pri dlhých úlohách; PentestGPT to rieši rozdelením na moduly uvažovania, generovania a spracovania výstupov~\cite{Deng-PentestGPT}. Autonómni agenti vychádzajú zo vzoru ReAct (striedanie úvahy a akcie)~\cite{Yao-ReAct}, prípadne ho dopĺňajú pamäťou z~predchádzajúcich pokusov~\cite{Shinn-Reflexion}. Takíto agenti dokázali v~izolovanom prostredí zneužiť viaceré typy webových zraniteľností~\cite{Fang-HackWebsites} aj reálne chyby so známym popisom, no bez popisu ich úspešnosť výrazne klesá~\cite{Fang-OneDay}. Ako cieľové aplikácie sa bežne používajú zámerne zraniteľné systémy, napríklad OWASP WebGoat~\cite{OWASP-WebGoat}. Podrobný prehľad je obsahom sprievodného prehľadového článku.
 
 \bod{Ciele projektu a reálnosť ich dosiahnutia}
 \begin{description}
@@ -121,13 +121,13 @@ Chyby v~logike aplikácie & 1 & 2 & 2 & 5 \\ \midrule
 \end{tabular}
 \end{table}
 
-\paragraph{Návrh experimentov.} Porovnávať sa budú tieto konfigurácie: (A) klasický DAST nástroj ako referencia, (B) LLM v~úlohe asistenta, ktorý navrhuje kroky a nástroje vykonáva skript, (C) jednoduchý autonómny agent s~cyklom ,,uvažuj -- konaj -- pozoruj``, (D) modulárny agent s~oddeleným plánovaním a spracovaním výstupov podľa vzoru~\cite{Deng-PentestGPT} a (E) agent s~dlhodobou pamäťou nálezov. Konfigurácie B--E sa spustia s~troma jazykovými modelmi (dva komerčné, jeden otvorený). Každá kombinácia beží na každej úlohe aspoň päťkrát s~rovnakým časovým a tokenovým limitom, čo pri 40 úlohách dáva približne $4 \times 3 \times 40 \times 5 = 2\,400$ behov agentov.
+\paragraph{Návrh experimentov.} Porovnávať sa budú tieto konfigurácie: (A) klasický DAST nástroj ako referencia, (B) LLM v~úlohe asistenta, ktorý navrhuje kroky a nástroje vykonáva skript~\cite{Happe-Pwnd}, (C) jednoduchý autonómny agent s~cyklom ,,uvažuj -- konaj -- pozoruj``~\cite{Yao-ReAct}, (D) modulárny agent s~oddeleným plánovaním a spracovaním výstupov podľa vzoru~\cite{Deng-PentestGPT} a (E) agent s~dlhodobou pamäťou nálezov~\cite{Shinn-Reflexion}. Konfigurácie B--E sa spustia s~troma jazykovými modelmi (dva komerčné, jeden otvorený). Každá kombinácia beží na každej úlohe aspoň päťkrát s~rovnakým časovým a tokenovým limitom, čo pri 40 úlohách dáva približne $4 \times 3 \times 40 \times 5 = 2\,400$ behov agentov.
 
 \paragraph{Štatistické spracovanie.} Rozdiely medzi konfiguráciami sa budú testovať párovými neparametrickými testami na úrovni úloh, pretože rozdelenie úspešnosti nie je normálne. Okrem súhrnných metrík sa ručne analyzuje vzorka neúspešných behov a zlyhania sa zatriedia (napr. strata kontextu, opakovanie rovnakej akcie, halucinovaný nález), čo prinesie kvalitatívny pohľad na slabiny agentov.
 
 \paragraph{Bezpečnosť a etika experimentov.} Autonómny agent schopný zneužiť zraniteľnosť je nástrojom dvojakého použitia. Projekt preto stanovuje tieto pravidlá:
 \begin{itemize}
-  \item experimenty bežia výlučne v~sieťovo izolovanom prostredí; agent nemá prístup na internet ani do siete univerzity,
+  \item experimenty bežia výlučne v~sieťovo izolovanom prostredí; agent beží v~ľahkom virtuálnom stroji (Kata Containers~\cite{Kata}) a nemá prístup na internet ani do siete univerzity; nástroje a balíky dostáva vopred, nie cez sieťový proxy server, ktorý sa stal slabým miestom pri incidente~\cite{OpenAI-HF},
   \item testujú sa iba aplikácie vytvorené alebo zámerne upravené na účely projektu, nikdy nie systémy tretích strán,
   \item kontrolór rozsahu blokuje akcie mimo povolených adries a operácie, ktoré by mohli poškodiť infraštruktúru (mazanie dát, zahltenie služby),
   \item záznamy behov neobsahujú osobné údaje, keďže aplikácie pracujú iba so syntetickými dátami,
@@ -149,6 +149,7 @@ FIIT STU má dlhodobé skúsenosti s~výskumom a výučbou v~oblasti informačne
 
 \bod{Expertíza jednotlivých riešiteľov}
 \begin{itemize}
+  \item \textbf{Andrii Tsybulskyi} (zodpovedný riešiteľ) -- riadenie projektu, metodika hodnotenia a štatistické spracovanie výsledkov.
   \item \textbf{Kyrylo Bukhanets} -- klasické nástroje SAST/DAST, porovnávacie experimenty.
   \item \textbf{Artur Toba} -- integrácia jazykových modelov a návrh architektúr agentov.
   \item \textbf{Maksym Tomkevych} -- tvorba zraniteľných aplikácií, referenčná databáza, bezpečnosť a etika experimentov.
@@ -181,6 +182,22 @@ CSIRT a verejná správa & posúdenie, nakoľko sa dá spoľahnúť na automatiz
 Vysoké školy & praktické cvičenia z~bezpečnosti v~izolovanom prostredí \\
 Vývojári AI modelov & meranie bezpečnostných schopností a rizík modelov \\ \bottomrule
 \end{tabularx}
+
+\bod{Cesty k~praktickému využitiu výsledkov}
+Po skončení projektu sa harness môže premietnuť do produktu, ktorý využíva rovnaké jadro -- kontrolu rozsahu, záznam akcií a overenie nálezov -- pre tri skupiny klientov (obr.~\ref{fig:cesty}):
+\begin{itemize}
+  \item \textbf{bežné vývojové tímy} spúšťajú agenta priamo v~CI pipeline (napr. GitHub Actions) a nálezy dostávajú v~pull requeste pri každej zmene kódu; model platby je predplatné alebo cena za beh,
+  \item \textbf{firmy s~vysokou hodnotou aktív} si objednajú plný audit, v~ktorom expert pracuje v~páre s~AI; výstupom je overený audit report a retest, cena je vyššia, pretože každý audit vyžaduje človeka,
+  \item \textbf{programy bug bounty} využívajú autonómne workflowy v~dohodnutom rozsahu; nálezy pred odoslaním schvaľuje človek, podobne ako pri systéme XBOW~\cite{XBOW-Top1}, a príjem tvoria odmeny za potvrdené nálezy.
+\end{itemize}
+Z~bežných tímov môžu postupne vyrásť zákazníci auditu. Benchmark z~projektu slúži vo všetkých troch cestách ako nezávislé meradlo kvality produktu.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/diagram-cesty-klienta.png}
+  \caption{Cesty od klienta k~produktu: tri spôsoby doručenia s~jedným jadrom (zdroj v~draw.io: \texttt{obrazky/diagram-cesty-klienta.drawio}).}
+  \label{fig:cesty}
+\end{figure}
 
 \bod{Ekonomický a spoločenský prínos}
 Lepšie hodnotenie AI nástrojov znižuje riziko, že organizácie nasadia nástroj, ktorý vytvára falošný pocit bezpečia. Automatizácia častí testovania môže znížiť náklady na bezpečnostné audity malých a stredných podnikov. Projekt zároveň zvyšuje kvalitu ľudských zdrojov -- pripravuje odborníkov v~oblasti, kde je na trhu výrazný nedostatok.

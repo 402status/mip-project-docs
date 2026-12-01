@@ -108,7 +108,7 @@ Navrhované riešenie oddeľuje rozhodovanie AI agenta od nástrojov, testovanej
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{obrazky/diagram-architektura.pdf}
+  \includegraphics[width=0.85\textwidth]{obrazky/diagram-architektura.pdf}
   \caption{Navrhovaná architektúra prostredia Web Pentest Harness.}
   \label{fig:architektura}
 \end{figure}
@@ -124,9 +124,9 @@ Udalosť opísaná v~úvode~\cite{OpenAI-HF} ukazuje, prečo je izolácia agenta
 
 Priebeh jedného behu znázorňuje obr.~\ref{fig:priebeh}. Každá akcia agenta sa pred vykonaním skontroluje voči povolenému rozsahu; zakázaná akcia sa nevykoná, iba zaznamená, a agent dostane informáciu o~odmietnutí. Povolená akcia sa vykoná a jej výsledok sa uloží. Keď agent nahlási nález, nález sa iba zaznamená. Beh končí, keď agent ohlási koniec alebo keď vyčerpá časový či tokenový limit; až potom validátor overí všetky nahlásené nálezy kontrolovaným proof-of-concept postupom a vypočítajú sa metriky.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[height=0.30\textheight,keepaspectratio]{obrazky/diagram-priebeh.pdf}
+  \includegraphics[height=0.85\textheight,keepaspectratio]{obrazky/diagram-priebeh.pdf}
   \caption{Diagram aktivít jedného behu experimentu (Graphviz).}
   \label{fig:priebeh}
 \end{figure}
@@ -183,8 +183,8 @@ Spôsob hodnotenia agentov zaostáva za ich schopnosťami. Hlavné obmedzenia na
 \section{Záver}\label{zaver}
 Článok zhrnul súčasný stav automatizovaného testovania bezpečnosti webových aplikácií od klasických nástrojov SAST/DAST~\cite{ZAP,Bau-StateOfArt,Doupe-Johnny} cez jazykových asistentov~\cite{Happe-Pwnd,Deng-PentestGPT} až po autonómnych agentov~\cite{Yao-ReAct,Fang-HackWebsites,Fang-OneDay}. Schopnosti agentov rýchlo rastú, no výsledky jednotlivých prác sa ťažko porovnávajú, pretože používajú odlišné aplikácie, nástroje a kritériá úspechu; existujúce benchmarky~\cite{Zhang-Cybench,Shao-NYUCTF,Gioacchini-AutoPenBench,Zhu-CVEBench} navyše merajú najmä nájdenie vlajky alebo zneužitie jednej chyby, nie úplnosť a presnosť nálezov.
 
-Na túto medzeru navrhujeme prostredie Web Pentest Harness, benchmark so 40 úlohami v~ôsmich triedach zraniteľností a metodiku hodnotenia založenú na presnosti, úplnosti, $F_1$, čase a nákladoch. Ide zatiaľ o~návrh, ktorý nie je experimentálne overený. V~ďalších fázach projektu plánujeme harness implementovať, overiť ho na pilotnej sade desiatich úloh a následne porovnať štyri architektúry agentov a tri jazykové modely s~klasickým DAST nástrojom v~2\,400 behoch. Otvorenými otázkami zostávajú reprezentatívnosť benchmarku, reprodukovateľnosť pri meniacich sa komerčných modeloch a spoľahlivé automatické overovanie chýb v~logike aplikácie.
+Na túto medzeru navrhujeme prostredie Web Pentest Harness, benchmark so 40 úlohami v~ôsmich triedach zraniteľností a metodiku hodnotenia založenú na presnosti, úplnosti, $F_1$, čase a nákladoch. Ide zatiaľ o~návrh, ktorý nie je experimentálne overený. V~ďalších fázach projektu plánujeme harness implementovať, overiť ho na pilotnej sade desiatich úloh a následne porovnať štyri architektúry agentov a tri jazykové modely s~klasickým DAST nástrojom v~2\,400 behoch agentov a~40 behoch nástroja ZAP. Otvorenými otázkami zostávajú reprezentatívnosť benchmarku, reprodukovateľnosť pri meniacich sa komerčných modeloch a spoľahlivé automatické overovanie chýb v~logike aplikácie.
 
-\bibliographystyle{plain}
+\bibliographystyle{plainhyph}
 \bibliography{literatura}
 \end{document}

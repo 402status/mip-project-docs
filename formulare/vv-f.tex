@@ -59,7 +59,7 @@ Projekt \akronym{} preto vytvorí \textbf{Web Pentest Harness} - kontrolované p
   \item overuje nahlásené zraniteľnosti kontrolovaným proof-of-concept postupom,
   \item porovnáva nálezy s~referenčnou databázou a počíta hodnotiace metriky.
 \end{itemize}
-Očakávané výsledky sú na úrovni overenia technológie v~relevantnom prostredí (TRL~5): funkčný softvér, verejný benchmark a metodika hodnotenia, ktoré môžu priamo použiť výskumné tímy, bezpečnostné firmy aj vyučujúci.
+Očakávané výsledky sú na úrovni overenia technológie v~relevantnom prostredí (TRL~5 pre softvér a benchmark, TRL~4 pre metodiku): funkčný softvér, verejný benchmark a metodika hodnotenia, ktoré môžu priamo použiť výskumné tímy, bezpečnostné firmy aj vyučujúci.
 
 \bod{Aktuálnosť cieľov a originalita projektu}
 Zraniteľnosti webových aplikácií sú stále bežné - kategórie OWASP Top 10 sa v~praxi opakovane objavujú~\cite{OWASP-Top10}. Súčasne rastú schopnosti AI agentov a s~nimi potreba merať ich prínos a riziká; systematické hodnotenie AI systémov odporúča NIST~\cite{NIST-AIME,NIST-ARIA}.
@@ -95,7 +95,7 @@ Postup je opodstatnený, pretože nedeterministické systémy treba porovnávať
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{../clanok/obrazky/diagram-architektura.pdf}
+  \includegraphics[width=0.75\textwidth]{../clanok/obrazky/diagram-architektura.pdf}
   \caption{Architektúra prostredia Web Pentest Harness.}
   \label{fig:arch}
 \end{figure}
@@ -217,7 +217,7 @@ Lepšie hodnotenie AI nástrojov znižuje riziko, že organizácie nasadia nást
 \section{Implementácia}
 
 \bod{Projektový plán, pracovné balíky, míľniky a výstupy}
-Pracovné balíky zodpovedajú etapám vo formulári VV-D takto: PB1 je etapa E1, PB2 a PB3 tvoria etapu E2, PB4 etapu E3 a PB5 prebieha počas celého projektu a vrcholí v~etape E4.
+Pracovné balíky zodpovedajú etapám vo formulári VV-D takto: PB1 je etapa E1, PB2 a PB3 tvoria etapu E2, PB4 začína pilotnými experimentmi v~etape E2 a jej hlavná časť tvorí etapu E3 a PB5 prebieha počas celého projektu a vrcholí v~etape E4.
 
 \medskip\noindent
 \begin{tabularx}{\textwidth}{@{}lXll@{}}
@@ -278,19 +278,19 @@ Kontaminácia benchmarku trénovacími dátami & podiel vlastných nepublikovan�
 Prekročenie nákladov na API modelov & limity tokenov na beh, priebežné sledovanie nákladov \\
 Oneskorenie tvorby úloh v~PB2 & pilotná sada 10 úloh do M2, prednostné prevzatie existujúcich aplikácií \\
 Odchod riešiteľa z~tímu (napr. po skončení štúdia) & dokumentácia v~repozitári, prekrývanie zodpovedností medzi balíkmi, zapojenie študentov záverečných prác \\
-Podmienky používania komerčných modelov obmedzia útočné bezpečnostné testovanie & žiadosť poskytovateľa o~výskumné použitie, záložný otvorený model bežiaci lokálne \\
+Podmienky používania komerčných modelov obmedzia útočné bezpečnostné testovanie & žiadosť adresovaná poskytovateľovi o~povolenie výskumného použitia, záložný otvorený model bežiaci lokálne \\
 Neúplná referenčná databáza alebo chyba validátora & revízia každej úlohy druhým riešiteľom, ručné posúdenie nálezov mimo databázy, prepočítanie behov \\
 Oneskorenie stanoviska etickej komisie & podanie žiadosti už v~PB1, experimenty až od PB4 \\
 Zneužitie zverejnených výstupov & zverejnenie len aplikácií určených na výučbu, bez exploitov pre reálne systémy \\ \bottomrule
 \end{tabularx}
 
 \bod{Adekvátnosť rozpočtu}
-Celkové náklady sú 239\,430~EUR. Najväčšiu časť (163\,200~EUR) tvoria osobné náklady štyroch riešiteľov a technickej podpory: 120\,000~EUR mzdy za 9\,000 hodín (13,33~EUR/h, približne 0,4 až 0,5 úväzku na riešiteľa) a 43\,200~EUR poistné (36\,\%). Služby (24\,000~EUR) pokrývajú prístup k~API jazykových modelov a cloudový výpočtový výkon: 1\,600 behov s~komerčnými modelmi pri priemernej cene približne 10~EUR za beh (16\,000~EUR), pilotné behy a prevádzka otvoreného modelu (8\,000~EUR); preto sú sústredené do roku 2029, keď prebieha hlavný experiment. Cestovné (9\,000~EUR) zahŕňa 2 zahraničné konferencie pre 2 osoby (6\,000~EUR) a domáce podujatia (3\,000~EUR) a je sústredené do rokov 2029 a 2030. Materiál (6\,000~EUR) tvorí spotrebný materiál a softvérové licencie, popularizácia (3\,000~EUR) workshop a propagačné materiály. Nepriame náklady sú 15\,\% bežných priamych nákladov (31\,230~EUR). Nákup prístrojov sa neplánuje.
+Celkové náklady sú 239\,430~EUR. Najväčšiu časť (163\,200~EUR) tvoria osobné náklady štyroch riešiteľov a technickej podpory: 120\,000~EUR mzdy za 9\,000 hodín (13,33~EUR/h, približne 0,35 až 0,5 úväzku na riešiteľa) a 43\,200~EUR poistné (36\,\%). Služby (24\,000~EUR) pokrývajú prístup k~API jazykových modelov a cloudový výpočtový výkon: 1\,600 behov s~komerčnými modelmi pri priemernej cene približne 10~EUR za beh (16\,000~EUR), pilotné behy a prevádzka otvoreného modelu (8\,000~EUR); preto sú sústredené do roku 2029, keď prebieha hlavný experiment. Cestovné (9\,000~EUR) zahŕňa 2 zahraničné konferencie pre 2 osoby (6\,000~EUR) a domáce podujatia (3\,000~EUR) a je sústredené do rokov 2029 a 2030. Materiál (6\,000~EUR) tvorí spotrebný materiál a softvérové licencie, popularizácia (3\,000~EUR) workshop a propagačné materiály. Nepriame náklady sú 15\,\% bežných priamych nákladov (31\,230~EUR). Nákup prístrojov sa neplánuje.
 
 \bod{Existujúca technická a personálna infraštruktúra}
 FIIT STU poskytuje výpočtové servery, sieťovú infraštruktúru umožňujúcu izolované experimenty a laboratórium informačnej bezpečnosti. Personálne kapacity tvoria štyria riešitelia a jeden technický pracovník.
 
-\bibliographystyle{plain}
+\bibliographystyle{plainhyph}
 \bibliography{../clanok/literatura}
 
 \end{document}

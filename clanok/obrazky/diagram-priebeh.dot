@@ -1,7 +1,7 @@
 digraph G {
   graph [rankdir=TB, bgcolor="white", margin=0.15, nodesep=0.35, ranksep=0.38, fontname="DejaVu Sans"];
-  node [shape=box, style="rounded,filled", fillcolor="#E8F1FB", color="#24527A", fontname="DejaVu Sans", fontsize=10, margin="0.16,0.09"];
-  edge [color="#37474F", fontname="DejaVu Sans", fontsize=9, arrowsize=0.75];
+  node [shape=box, style="rounded,filled", fillcolor="#E8F1FB", color="#24527A", fontname="DejaVu Sans", fontsize=15, margin="0.18,0.10"];
+  edge [color="#37474F", fontname="DejaVu Sans", fontsize=13, arrowsize=0.8];
 
   start [shape=circle, label="", width=0.22, fixedsize=true, fillcolor="#263238", color="#263238"];
   app [label="Spustenie izolovanej\ntestovacej aplikácie"];

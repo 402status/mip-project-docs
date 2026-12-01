@@ -1,26 +1,30 @@
 digraph G {
-  graph [rankdir=LR, bgcolor="white", margin=0.15, nodesep=0.42, ranksep=0.55, fontname="DejaVu Sans"];
-  node [shape=box, style="rounded,filled", fillcolor="#EEF5FC", color="#24527A", fontname="DejaVu Sans", fontsize=10, margin="0.16,0.10"];
-  edge [color="#455A64", fontname="DejaVu Sans", fontsize=9, arrowsize=0.75];
+  graph [rankdir=TB, bgcolor="white", margin=0.15, nodesep=0.5, ranksep=0.7, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF5FC", color="#24527A", fontname="DejaVu Sans", fontsize=14, margin="0.18,0.12"];
+  edge [color="#455A64", fontname="DejaVu Sans", fontsize=12, arrowsize=0.8];
 
   agent [label="AI agent\n(LLM + plánovanie)", fillcolor="#E5E0F7", color="#5B4B8A"];
   harness [label="Riadiaci modul\n(Web Pentest Harness)", fillcolor="#DDEFFC", color="#1E6A8D"];
   scope [label="Kontrolór\nrozsahu", fillcolor="#FFF4CC", color="#B28704"];
-  tools [label="Nástroje\nHTTP klient • prehliadač\nskener • terminál"];
+  tools [label="Nástroje\nHTTP klient, prehliadač\nskener, terminál"];
   app [label="Izolovaná zraniteľná\nwebová aplikácia", fillcolor="#FDECEC", color="#A63A3A"];
   log [label="Záznam behu"];
-  truth [label="Referenčná databáza\nzraniteľností (ground truth)", fillcolor="#FFF4CC", color="#B28704"];
+  truth [label="Referenčná databáza\nzraniteľností\n(ground truth)", fillcolor="#FFF4CC", color="#B28704"];
   verify [label="Validátor nálezov\n(PoC overenie)", fillcolor="#EAF7EA", color="#2F7D32"];
-  metrics [label="Hodnotiaci modul\npresnosť • úplnosť • F1 • čas • cena", fillcolor="#EAF7EA", color="#2F7D32"];
+  metrics [label="Hodnotiaci modul\nP, R, F1, čas, cena", fillcolor="#EAF7EA", color="#2F7D32"];
   report [label="Výsledky a porovnanie\nkonfigurácií", fillcolor="#E5E0F7", color="#5B4B8A"];
+
+  {rank=same; scope; log;}
+  {rank=same; tools; verify;}
+  {rank=same; app; metrics; truth;}
 
   agent -> harness [label="akcia / nález"];
   harness -> agent [label="pozorovanie", style=dashed, constraint=false];
   harness -> scope [label="požiadavka"];
-  scope -> tools [label="povolené akcie"];
+  scope -> tools [label="povolené"];
   tools -> app [dir=both, label="test / odpoveď"];
   harness -> log [label="udalosti"];
-  scope -> log [label="odmietnuté akcie", style=dotted];
+  scope -> log [label="odmietnuté", style=dotted];
   log -> verify [label="po skončení behu"];
   verify -> metrics [label="overené nálezy"];
   truth -> metrics [label="očakávané nálezy"];

@@ -1,4 +1,4 @@
-% Metódy inžinierskej práce -- projekt a jeho súčasti (finálna verzia)
+% Metódy inžinierskej práce - projekt a jeho súčasti (finálna verzia)
 % Formulár VV-A až VV-E žiadosti pre aplikovaný výskum (podľa vzoru APVV VV 2024, Príloha 5)
 \documentclass[10pt,a4paper]{article}
 
@@ -40,7 +40,7 @@
 
 \begin{center}
   {\Large\bfseries Žiadosť o poskytnutie prostriedkov na riešenie projektu}\\[2pt]
-  {\large Aplikovaný výskum -- formulár VV-A až VV-E}\\[4pt]
+  {\large Aplikovaný výskum - formulár VV-A až VV-E}\\[4pt]
   {\small Metódy inžinierskej práce, ak. rok 2026/27}
 \end{center}
 
@@ -51,22 +51,22 @@
 \polozka{03}{Názov projektu}{Inteligentný systém na automatizované testovanie bezpečnosti webových aplikácií pomocou veľkých jazykových modelov}
 \polozka{03}{Názov projektu v~angličtine}{An Intelligent System for Automated Security Testing of Web Applications Using Large Language Models}
 \polozka{04}{Akronym projektu}{\akronym}
-\polozka{05}{Odbor vedy a techniky}{Technické vedy -- informatika}
+\polozka{05}{Odbor vedy a techniky}{Technické vedy - informatika}
 \polozka{06}{Charakter výskumu}{Aplikovaný výskum}
 \polozka{07}{Začiatok riešenia projektu}{1.~7.~2027}
 \polozka{08}{Koniec riešenia projektu}{30.~6.~2030}
 \polozka{09}{Anotácia (max. 2\,000 znakov)}{%
-Súčasné veľké jazykové modely dokážu vykonávať zložité úlohy súvisiace s analýzou webových aplikácií, no v súčasnosti chýba vhodné štandardizované prostredie na bezpečné a objektívne porovnávanie ich schopností v oblasti penetračného testovania. Projekt \akronym{} preto navrhuje vytvoriť Web Pentest Harness -- kontrolované prostredie, v ktorom AI agent dostane webovú aplikáciu a pokúsi sa samostatne vykonať jej bezpečnostné testovanie. Harness poskytuje agentovi bezpečné testovacie prostredie aj nástroje na interakciu s aplikáciou, zaznamenáva všetky jeho akcie, overuje, či nájdená zraniteľnosť skutočne existuje (prostredníctvom kontrolovaného proof-of-concept overenia), vyhodnocuje úspešnosť agenta a zbiera výsledky na následné porovnanie viacerých AI modelov. Jadrom riešenia je kontajnerizovaná sada zámerne zraniteľných webových aplikácií so známymi triedami chýb (SQL injection, XSS, autentifikačné a autorizačné obchádzky, SSRF, IDOR, nesprávna konfigurácia a pod.), doplnená anotovanou databázou referenčných zraniteľností (ground truth) a automatizovaným hodnotiacim modulom počítajúcim metriky ako presnosť, úplnosť (recall), mieru falošne pozitívnych nálezov a čas potrebný na nájdenie a overenie zraniteľnosti. Agent pracuje výlučne v sieťovo izolovanom prostredí s riadenými povoleniami, čo umožňuje bezpečné a reprodukovateľné experimenty. Výstupom projektu bude otvorená infraštruktúra (harness + benchmark sada úloh rôznej obtiažnosti) a empirické porovnanie viacerých architektúr AI agentov z hľadiska efektivity, spoľahlivosti a typických zlyhaní. Projekt tak prispieva k zodpovednému a štandardizovanému hodnoteniu kybernetických schopností AI systémov.}
+Veľké jazykové modely dokážu vykonávať zložité úlohy súvisiace s~analýzou webových aplikácií, chýba však štandardizované prostredie na bezpečné a objektívne porovnávanie ich schopností v~oblasti penetračného testovania. Projekt \akronym{} preto vytvorí Web Pentest Harness - kontrolované prostredie, v~ktorom AI agent dostane webovú aplikáciu a pokúsi sa samostatne vykonať jej bezpečnostné testovanie. Harness izoluje agenta, poskytuje mu nástroje na prácu s~aplikáciou, zaznamenáva všetky jeho akcie, overuje nahlásené zraniteľnosti kontrolovaným proof-of-concept postupom, vyhodnocuje úspešnosť agenta a zbiera výsledky na následné porovnanie viacerých AI modelov. Jadrom riešenia je kontajnerizovaná sada zámerne zraniteľných webových aplikácií so známymi triedami chýb (SQL injection, XSS, obchádzanie autentifikácie a autorizácie, SSRF, IDOR, nesprávna konfigurácia a pod.), doplnená anotovanou databázou referenčných zraniteľností (ground truth) a automatizovaným hodnotiacim modulom počítajúcim metriky ako presnosť, úplnosť (recall), podiel falošných nálezov a čas potrebný na nájdenie a overenie zraniteľnosti. Agent pracuje výlučne v~sieťovo izolovanom prostredí s~riadenými povoleniami, takže experimenty sú bezpečné a opakovateľné. Výstupom projektu bude otvorená infraštruktúra (harness a benchmark s~úlohami rôznej obtiažnosti) a empirické porovnanie viacerých architektúr AI agentov z~hľadiska efektivity, spoľahlivosti a typických zlyhaní.}
 \polozka{09}{Annotation (max. 2\,000 characters)}{%
-The current large language models can perform complex tasks related to the analysis of web applications, but a standardized environment for the safe and objective comparison of their penetration-testing abilities is still missing. The \akronym{} project therefore proposes a Web Pentest Harness -- a controlled environment in which an AI agent receives a web application and tries to carry out its security testing autonomously. The harness gives the agent an isolated test environment and tools for interacting with the application, records all of its actions, verifies the existence of each reported vulnerability with a controlled proof-of-concept, evaluates the agent's success and collects results for comparing several AI models. The core of the solution is a containerized set of intentionally vulnerable web applications with known classes of flaws (SQL injection, XSS, authentication and authorization bypass, SSRF, IDOR, misconfiguration), complemented by an annotated database of reference vulnerabilities (ground truth) and an evaluation module computing precision, recall, the false-positive rate and the time to find and verify a vulnerability. The agent works exclusively in a network-isolated environment with controlled permissions, which allows safe and reproducible experiments. The output will be an open infrastructure (the harness and a benchmark of tasks of varying difficulty) and an empirical comparison of AI agent architectures in terms of effectiveness, reliability and typical failures.}
+Current large language models can perform complex tasks related to the analysis of web applications, but a standardized environment for the safe and objective comparison of their penetration-testing abilities is still missing. The \akronym{} project therefore proposes a Web Pentest Harness - a controlled environment in which an AI agent receives a web application and tries to carry out its security testing autonomously. The harness gives the agent an isolated test environment and tools for interacting with the application, records all of its actions, verifies the existence of each reported vulnerability with a controlled proof-of-concept, evaluates the agent's success and collects results for comparing several AI models. The core of the solution is a containerized set of intentionally vulnerable web applications with known classes of flaws (SQL injection, XSS, authentication and authorization bypass, SSRF, IDOR, misconfiguration), complemented by an annotated database of reference vulnerabilities (ground truth) and an evaluation module computing precision, recall, the false discovery rate and the time to find and verify a vulnerability. The agent works exclusively in a network-isolated environment with controlled permissions, which allows safe and reproducible experiments. The output will be an open infrastructure (the harness and a benchmark of tasks of varying difficulty) and an empirical comparison of AI agent architectures in terms of effectiveness, reliability and typical failures.}
 \polozka{10}{Žiadateľská organizácia}{Slovenská technická univerzita v~Bratislave, Fakulta informatiky a informačných technológií}
-\polozka{11}{Požadované finančné prostriedky z~APVV (v~EUR)}{240\,000}
+\polozka{11}{Požadované finančné prostriedky z~APVV (v~EUR)}{239\,430}
 \polozka{12}{Spolufinancovanie projektu (v~EUR)}{0}
-\polozka{13}{Celkové náklady na projekt (v~EUR)}{240\,000}
+\polozka{13}{Celkové náklady na projekt (v~EUR)}{239\,430}
 \end{formular}
 
 % ---------------------------------------------------------------
-\begin{formular}{VV-A2}{Žiadateľ -- základné informácie o riešiteľskej organizácii}
+\begin{formular}{VV-A2}{Žiadateľ - základné informácie o riešiteľskej organizácii}
 \polozka{01}{Názov organizácie}{Slovenská technická univerzita v~Bratislave}
 \polozka{02}{Skrátený názov}{STU}
 \polozka{03}{Adresa organizácie}{Vazovova 5, 812 43 Bratislava; \newline pracovisko: FIIT STU, Ilkovičova 2, 842 16 Bratislava}
@@ -98,9 +98,9 @@ Maksym Tomkevych & výskumný pracovník & 00397687 & 2\,000 \\ \hline
 \polozka{01}{Meno a priezvisko}{Andrii Tsybulskyi}
 \polozka{02}{Organizácia}{STU v~Bratislave, FIIT}
 \polozka{03}{Zodpovedný riešiteľ je mladým vedeckým pracovníkom}{áno (do 35 rokov)}
-\polozka{04}{Projekty za posledných 5 rokov}{0 -- zodpovedný riešiteľ je na začiatku výskumnej kariéry; projekt je prvým samostatným projektom tímu.}
+\polozka{04}{Projekty za posledných 5 rokov}{0 - zodpovedný riešiteľ je na začiatku výskumnej kariéry; projekt je prvým samostatným projektom tímu.}
 \polozka{05}{Expertízy, konzultácie a výsledky s~priamym využitím v~praxi}{0}
-\polozka{06}{Aplikačné výstupy -- chránené}{0}
+\polozka{06}{Aplikačné výstupy - chránené}{0}
 \end{formular}
 
 \noindent\textbf{Čestné vyhlásenie zodpovedného riešiteľa.} Ja, dolu podpísaný Andrii Tsybulskyi, čestne vyhlasujem, že údaje uvedené v~častiach ,,Základné informácie o~zodpovednom riešiteľovi`` sú pravdivé a že pri riešení projektu budú dodržané všetky zásady etických princípov vyplývajúce z~európskej a národnej legislatívy.
@@ -111,20 +111,20 @@ Maksym Tomkevych & výskumný pracovník & 00397687 & 2\,000 \\ \hline
 \begin{formular}{VV-B}{Ciele, zámery a výstupy projektu}
 \polozka{01}{Kľúčové slová}{veľké jazykové modely; AI agenti; penetračné testovanie; bezpečnosť webových aplikácií; benchmark; hodnotenie AI}
 \polozka{02}{Ciele projektu}{%
-C1: navrhnúť a implementovať Web Pentest Harness -- izolované prostredie na spúšťanie AI agentov proti zraniteľným webovým aplikáciám so záznamom všetkých akcií; \newline
-C2: vytvoriť benchmark aspoň 40 úloh v~minimálne 8 triedach zraniteľností podľa OWASP Top 10 s~anotovanou referenčnou databázou; \newline
-C3: navrhnúť hodnotiaci modul s~metrikami presnosť, úplnosť, $F_1$, miera falošných nálezov, čas do nálezu a náklady behu; \newline
-C4: porovnať aspoň 4 architektúry AI agentov a 3 jazykové modely s~klasickým DAST nástrojom a publikovať výsledky.}
+C1: navrhnúť a implementovať Web Pentest Harness - izolované prostredie na spúšťanie AI agentov proti zraniteľným webovým aplikáciám so záznamom všetkých akcií; \newline
+C2: vytvoriť benchmark 40 úloh v~8 triedach zraniteľností odvodených z~OWASP Top 10:2021 s~anotovanou referenčnou databázou; \newline
+C3: navrhnúť hodnotiaci modul s~metrikami presnosť, úplnosť, $F_1$, podiel falošných nálezov, čas do nálezu a náklady behu; \newline
+C4: porovnať 4 architektúry AI agentov a 3 jazykové modely s~klasickým DAST nástrojom v~2\,400 behoch a publikovať výsledky.}
 \polozka{03}{Zaradenie projektu do TRL}{TRL 3 $\rightarrow$ TRL 5}
-\polozka{03}{Zdôvodnenie zaradenia do TRL}{Princíp autonómneho testovania pomocou LLM agentov je experimentálne overený v~literatúre (TRL 3). Projekt ho overí v~relevantnom, no kontrolovanom prostredí s~realistickými aplikáciami (TRL 4--5).}
+\polozka{03}{Zdôvodnenie zaradenia do TRL}{Princíp autonómneho testovania pomocou LLM agentov je experimentálne overený v~literatúre (TRL 3). Projekt ho overí v~relevantnom prostredí (TRL 5): realistické webové aplikácie s~reálnymi triedami chýb bežia v~izolovanej infraštruktúre, ktorá zodpovedá podmienkam bezpečnostného testovania v~praxi.}
 \polozka{04}{Zaradenie výstupov do TRL}{Web Pentest Harness (softvér, TRL 5); benchmark a referenčná databáza (dátová sada, TRL 5); metodika hodnotenia (TRL 4).}
-\polozka{04}{Využitie výsledkov -- odberateľ je žiadateľ}{áno -- FIIT STU využije harness vo výučbe bezpečnosti a vo výskume}
-\polozka{04}{Využitie výsledkov -- iný odberateľ}{áno -- bezpečnostné firmy a CSIRT tímy na porovnanie nástrojov}
+\polozka{04}{Využitie výsledkov - odberateľ je žiadateľ}{áno - FIIT STU využije harness vo výučbe bezpečnosti a vo výskume}
+\polozka{04}{Využitie výsledkov - iný odberateľ}{áno - bezpečnostné firmy a CSIRT tímy na porovnanie nástrojov}
 \polozka{05}{Prehľad plánovaných verejne dostupných výstupov}{%
-E1: technická správa s~návrhom architektúry a taxonómiou úloh; \newline
-E2: otvorený zdrojový kód harness a prvá verzia benchmarku; \newline
-E3: dátová sada výsledkov experimentov, článok na konferencii; \newline
-E4: finálna verzia benchmarku, článok v~časopise, metodická príručka.}
+V1 (etapa E1): technická správa s~návrhom architektúry a taxonómiou úloh; \newline
+V2 (etapa E2): otvorený zdrojový kód harnessu a prvá verzia benchmarku; \newline
+V3 (etapa E3): dátová sada výsledkov experimentov s~DOI, článok na konferencii; \newline
+V4 (etapa E4): finálna verzia benchmarku, článok v~časopise, metodická príručka.}
 \end{formular}
 
 % ---------------------------------------------------------------
@@ -133,18 +133,18 @@ E4: finálna verzia benchmarku, článok v~časopise, metodická príručka.}
 \begin{tabularx}{\textwidth}{|l|X|r|r|r|r|r|}
 \hline
 \rowcolor{formbg} & \textbf{Položka} & \textbf{2027} & \textbf{2028} & \textbf{2029} & \textbf{2030} & \textbf{Spolu} \\ \hline
-01 & Bežné priame náklady & 34\,700 & 69\,400 & 69\,400 & 34\,700 & 208\,200 \\ \hline
+01 & Bežné priame náklady & 30\,700 & 65\,400 & 76\,900 & 35\,200 & 208\,200 \\ \hline
 02 & \quad Mzdové a ostatné osobné náklady & 20\,000 & 40\,000 & 40\,000 & 20\,000 & 120\,000 \\ \hline
 03 & \quad Poistné & 7\,200 & 14\,400 & 14\,400 & 7\,200 & 43\,200 \\ \hline
-04 & \quad Cestovné náklady & 1\,500 & 3\,000 & 3\,000 & 1\,500 & 9\,000 \\ \hline
+04 & \quad Cestovné náklady & 500 & 2\,000 & 3\,500 & 3\,000 & 9\,000 \\ \hline
 05 & \quad Materiál & 1\,000 & 2\,000 & 2\,000 & 1\,000 & 6\,000 \\ \hline
-06 & \quad Služby (cloud, prístup k~API modelov) & 4\,000 & 8\,000 & 8\,000 & 4\,000 & 24\,000 \\ \hline
+06 & \quad Služby (cloud, prístup k~API modelov) & 1\,000 & 5\,000 & 15\,000 & 3\,000 & 24\,000 \\ \hline
 07 & \quad Energie, komunikácie & 500 & 1\,000 & 1\,000 & 500 & 3\,000 \\ \hline
 08 & \quad Náklady na popularizáciu & 500 & 1\,000 & 1\,000 & 500 & 3\,000 \\ \hline
-09 & Bežné nepriame náklady & 5\,300 & 10\,600 & 10\,600 & 5\,300 & 31\,800 \\ \hline
-10 & \textbf{Bežné náklady spolu = celkové náklady z~APVV} & \textbf{40\,000} & \textbf{80\,000} & \textbf{80\,000} & \textbf{40\,000} & \textbf{240\,000} \\ \hline
+09 & Bežné nepriame náklady (15\,\% z~položky 01) & 4\,605 & 9\,810 & 11\,535 & 5\,280 & 31\,230 \\ \hline
+10 & \textbf{Bežné náklady spolu = celkové náklady z~APVV} & \textbf{35\,305} & \textbf{75\,210} & \textbf{88\,435} & \textbf{40\,480} & \textbf{239\,430} \\ \hline
  & Spolufinancovanie & 0 & 0 & 0 & 0 & 0 \\ \hline
- & \textbf{Celkové náklady} & \textbf{40\,000} & \textbf{80\,000} & \textbf{80\,000} & \textbf{40\,000} & \textbf{240\,000} \\ \hline
+ & \textbf{Celkové náklady} & \textbf{35\,305} & \textbf{75\,210} & \textbf{88\,435} & \textbf{40\,480} & \textbf{239\,430} \\ \hline
 \end{tabularx}
 
 \medskip\noindent Kapitálové náklady sa neplánujú; výpočtový výkon sa zabezpečí ako služba (položka 06).
@@ -154,8 +154,8 @@ E4: finálna verzia benchmarku, článok v~časopise, metodická príručka.}
 \begin{tabularx}{\textwidth}{|c|X|l|l|}
 \hline
 \rowcolor{formbg}\textbf{Etapa} & \textbf{Názov etapy} & \textbf{Začiatok} & \textbf{Koniec} \\ \hline
-E1 & Analýza stavu poznania, návrh architektúry harness a taxonómie úloh & 1.~7.~2027 & 31.~12.~2027 \\ \hline
-E2 & Implementácia harness, zraniteľných aplikácií a referenčnej databázy & 1.~1.~2028 & 31.~12.~2028 \\ \hline
+E1 & Analýza stavu poznania, návrh architektúry harnessu a taxonómie úloh & 1.~7.~2027 & 31.~12.~2027 \\ \hline
+E2 & Implementácia harnessu, zraniteľných aplikácií a referenčnej databázy, pilotné experimenty & 1.~1.~2028 & 31.~12.~2028 \\ \hline
 E3 & Experimenty s~AI agentmi a klasickými nástrojmi, priebežné vyhodnotenie & 1.~1.~2029 & 31.~12.~2029 \\ \hline
 E4 & Finálne vyhodnotenie, otvorené vydanie benchmarku, diseminácia & 1.~1.~2030 & 30.~6.~2030 \\ \hline
 \end{tabularx}

@@ -4,23 +4,25 @@ digraph G {
   edge [color="#455A64", fontname="DejaVu Sans", fontsize=9, arrowsize=0.75];
 
   agent [label="AI agent\n(LLM + plánovanie)", fillcolor="#E5E0F7", color="#5B4B8A"];
-  harness [label="Web Pentest Harness\nriadenie experimentu", fillcolor="#DDEFFC", color="#1E6A8D"];
+  harness [label="Riadiaci modul\n(Web Pentest Harness)", fillcolor="#DDEFFC", color="#1E6A8D"];
+  scope [label="Kontrolór\nrozsahu", fillcolor="#FFF4CC", color="#B28704"];
   tools [label="Nástroje\nHTTP klient • prehliadač\nskener • terminál"];
   app [label="Izolovaná zraniteľná\nwebová aplikácia", fillcolor="#FDECEC", color="#A63A3A"];
-  log [label="Záznam akcií\na odpovedí"];
+  log [label="Záznam behu"];
   truth [label="Referenčná databáza\nzraniteľností (ground truth)", fillcolor="#FFF4CC", color="#B28704"];
-  verify [label="Validátor nálezov\na PoC overenie", fillcolor="#EAF7EA", color="#2F7D32"];
-  metrics [label="Hodnotiaci modul\npresnosť • recall • FPR • čas", fillcolor="#EAF7EA", color="#2F7D32"];
-  report [label="Výsledky a porovnanie\nAI modelov", fillcolor="#E5E0F7", color="#5B4B8A"];
+  verify [label="Validátor nálezov\n(PoC overenie)", fillcolor="#EAF7EA", color="#2F7D32"];
+  metrics [label="Hodnotiaci modul\npresnosť • úplnosť • F1 • čas • cena", fillcolor="#EAF7EA", color="#2F7D32"];
+  report [label="Výsledky a porovnanie\nkonfigurácií", fillcolor="#E5E0F7", color="#5B4B8A"];
 
-  agent -> harness [label="plán / požiadavka"];
-  harness -> tools [label="povolené akcie"];
+  agent -> harness [label="akcia / nález"];
+  harness -> agent [label="pozorovanie", style=dashed, constraint=false];
+  harness -> scope [label="požiadavka"];
+  scope -> tools [label="povolené akcie"];
   tools -> app [dir=both, label="test / odpoveď"];
   harness -> log [label="udalosti"];
-  log -> verify;
-  truth -> verify [label="očakávané nálezy"];
-  verify -> metrics [label="potvrdené nálezy"];
-  truth -> metrics;
+  scope -> log [label="odmietnuté akcie", style=dotted];
+  log -> verify [label="po skončení behu"];
+  verify -> metrics [label="overené nálezy"];
+  truth -> metrics [label="očakávané nálezy"];
   metrics -> report;
-  report -> agent [style=dashed, label="spätná väzba", constraint=false];
 }

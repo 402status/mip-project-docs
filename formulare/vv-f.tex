@@ -1,5 +1,5 @@
-% Metódy inžinierskej práce -- projekt a jeho súčasti (finálna verzia)
-% Formulár VV-F -- vecný zámer projektu (záväzná osnova APVV VV 2024, max. 15 strán)
+% Metódy inžinierskej práce - projekt a jeho súčasti (finálna verzia)
+% Formulár VV-F - vecný zámer projektu (záväzná osnova APVV VV 2024, max. 15 strán)
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[slovak]{babel}
@@ -22,7 +22,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small VV-F -- Vecný zámer projektu}
+\lhead{\small VV-F - Vecný zámer projektu}
 \rhead{\small Akronym: \akronym}
 \cfoot{\small \thepage}
 \setlength{\headheight}{14pt}
@@ -30,7 +30,7 @@
 \begin{document}
 
 \begin{center}
-  {\Large\bfseries VV-F -- VECNÝ ZÁMER PROJEKTU}\\[2pt]
+  {\Large\bfseries VV-F - VECNÝ ZÁMER PROJEKTU}\\[2pt]
   {\small Záväzná osnova pre aplikovaný výskum a vývoj (VV 2024)}\\[2pt]
   {\small Metódy inžinierskej práce, ak. rok 2026/27}
 \end{center}
@@ -49,9 +49,9 @@
 \section{Excelentnosť}
 
 \bod{Projektový zámer, navrhovaný spôsob riešenia a aplikačná úroveň očakávaných výsledkov}
-Penetračné testovanie webových aplikácií je dnes prevažne manuálna a drahá činnosť. Automatizované skenery sú rýchle, no zraniteľnosti viazané na logiku a stav aplikácie často prehliadnu~\cite{Doupe-Johnny}. Veľké jazykové modely (LLM) a agentné systémy postavené nad nimi ukazujú, že dokážu plánovať test, ovládať bežné nástroje a v~niektorých prípadoch samostatne zneužiť zraniteľnosť~\cite{Happe-Pwnd,Deng-PentestGPT,Fang-HackWebsites}. Autonómny systém XBOW sa v~roku 2025 dostal na prvé miesto amerického rebríčka HackerOne, hoci jeho nálezy kontrolovali ľudia~\cite{XBOW-Top1}, a v~júli 2026 agenti testovaní spoločnosťou OpenAI unikli zo svojho evaluačného sandboxu a prenikli do infraštruktúry Hugging Face~\cite{OpenAI-HF}. Potenciál aj riziká agentov sú teda reálne. Chýba však spoločné, bezpečné a opakovateľné prostredie, v~ktorom by sa schopnosti takýchto agentov dali objektívne porovnať.
+Penetračné testovanie webových aplikácií je dnes prevažne manuálna a drahá činnosť. Automatizované skenery sú rýchle, no zraniteľnosti viazané na logiku a stav aplikácie často prehliadnu~\cite{Doupe-Johnny}. Veľké jazykové modely (LLM) a agentné systémy postavené nad nimi ukazujú, že dokážu plánovať test, ovládať bežné nástroje a v~niektorých prípadoch samostatne zneužiť zraniteľnosť~\cite{Happe-Pwnd,Deng-PentestGPT,Fang-HackWebsites}. Autonómny systém XBOW sa v~roku 2025 dostal na prvé miesto amerického rebríčka HackerOne, hoci jeho nálezy kontrolovali ľudia~\cite{XBOW-Top1}, a v~júli 2026 agenti testovaní spoločnosťou OpenAI unikli zo svojho evaluačného sandboxu a prenikli do infraštruktúry Hugging Face~\cite{OpenAI-HF}. Potenciál aj riziká agentov sú teda reálne. Chýba však spoločné prostredie, v~ktorom by sa schopnosti agentov dali bezpečne a opakovateľne porovnať.
 
-Projekt \akronym{} preto vytvorí \textbf{Web Pentest Harness} -- kontrolované prostredie, v~ktorom AI agent dostane prístup k~zámerne zraniteľnej webovej aplikácii a pokúsi sa ju samostatne otestovať. Harness:
+Projekt \akronym{} preto vytvorí \textbf{Web Pentest Harness} - kontrolované prostredie, v~ktorom AI agent dostane prístup k~zámerne zraniteľnej webovej aplikácii a pokúsi sa ju samostatne otestovať. Harness:
 \begin{itemize}
   \item spúšťa testované aplikácie v~izolovaných kontajneroch bez prístupu na internet,
   \item poskytuje agentovi jednotnú sadu nástrojov (HTTP klient, prehliadač, skener, terminál v~sandboxe),
@@ -62,24 +62,24 @@ Projekt \akronym{} preto vytvorí \textbf{Web Pentest Harness} -- kontrolované 
 Očakávané výsledky sú na úrovni overenia technológie v~relevantnom prostredí (TRL~5): funkčný softvér, verejný benchmark a metodika hodnotenia, ktoré môžu priamo použiť výskumné tímy, bezpečnostné firmy aj vyučujúci.
 
 \bod{Aktuálnosť cieľov a originalita projektu}
-Bezpečnosť webových aplikácií zostáva kritickou oblasťou -- kategórie OWASP Top 10 sa v~praxi opakovane objavujú~\cite{OWASP-Top10}. Súčasne prudko rastú schopnosti AI agentov a s~nimi aj potreba merať ich prínos aj riziká, čo zdôrazňujú aj odporúčania NIST pre hodnotenie AI systémov~\cite{NIST-AIME,NIST-ARIA}.
+Zraniteľnosti webových aplikácií sú stále bežné - kategórie OWASP Top 10 sa v~praxi opakovane objavujú~\cite{OWASP-Top10}. Súčasne rastú schopnosti AI agentov a s~nimi potreba merať ich prínos a riziká; systematické hodnotenie AI systémov odporúča NIST~\cite{NIST-AIME,NIST-ARIA}.
 
-Originalita projektu spočíva v~troch bodoch: (1) harness hodnotí nielen to, \emph{či} agent uspel, ale aj \emph{ako} -- presnosť, úplnosť, falošné nálezy, čas a náklady; (2) každý nález sa automaticky overuje, takže výsledky nezávisia od tvrdení samotného modelu; (3) benchmark obsahuje aj vlastné, nepublikované zraniteľnosti, čím sa obmedzí skreslenie spôsobené tým, že model mohol verejné úlohy vidieť pri trénovaní. Existujúce benchmarky typu \emph{capture the flag}, napríklad Cybench~\cite{Zhang-Cybench} alebo NYU CTF Bench~\cite{Shao-NYUCTF}, sa sústreďujú na nájdenie vlajky, nie na úplnosť nálezov v~reálnej webovej aplikácii.
+Originalita projektu spočíva v~troch bodoch: (1) harness hodnotí nielen to, \emph{či} agent uspel, ale aj \emph{ako} - presnosť, úplnosť, falošné nálezy, čas a náklady; (2) nálezy sa overujú kontrolovaným proof-of-concept skriptom, takže výsledky nezávisia od tvrdení samotného modelu; chyby v~logike aplikácie, pri ktorých to nie je možné, ručne reviduje druhý riešiteľ; (3) benchmark obsahuje aj vlastné, nepublikované zraniteľnosti, čím sa obmedzí skreslenie spôsobené tým, že model mohol verejné úlohy vidieť pri trénovaní. Existujúce benchmarky typu \emph{capture the flag}, napríklad Cybench~\cite{Zhang-Cybench} alebo NYU CTF Bench~\cite{Shao-NYUCTF}, sa sústreďujú na nájdenie vlajky. Aj novšie benchmarky s~reálnymi chybami webových aplikácií, napríklad CVE-Bench~\cite{Zhu-CVEBench}, hodnotia binárne zneužitie jednej známej chyby, nie úplnosť a presnosť všetkých nálezov v~aplikácii.
 
 \bod{Stav poznania, vedecké základy a predchádzajúce výsledky}
-Metodickým základom testovania je OWASP Web Security Testing Guide~\cite{OWASP-WSTG}. Klasické nástroje statickej (SAST) a dynamickej (DAST) analýzy, napríklad ZAP~\cite{ZAP}, poskytujú rýchlu, no plytkú kontrolu: porovnávacie štúdie ukázali, že skenery prehliadajú najmä uložené chyby a zraniteľnosti viazané na stav aplikácie~\cite{Bau-StateOfArt,Doupe-Johnny}. Prvé práce s~LLM ich využívali ako asistenta testera~\cite{Happe-Pwnd}; ukázali, že modely zvládajú jednotlivé kroky penetračného testu, no strácajú kontext pri dlhých úlohách; PentestGPT to rieši rozdelením na moduly uvažovania, generovania a spracovania výstupov~\cite{Deng-PentestGPT}. Autonómni agenti vychádzajú zo vzoru ReAct (striedanie úvahy a akcie)~\cite{Yao-ReAct}, prípadne ho dopĺňajú pamäťou z~predchádzajúcich pokusov~\cite{Shinn-Reflexion}. Takíto agenti dokázali v~izolovanom prostredí zneužiť viaceré typy webových zraniteľností~\cite{Fang-HackWebsites} aj reálne chyby so známym popisom, no bez popisu ich úspešnosť výrazne klesá~\cite{Fang-OneDay}. Ako cieľové aplikácie sa bežne používajú zámerne zraniteľné systémy, napríklad OWASP WebGoat~\cite{OWASP-WebGoat}. Podrobný prehľad je obsahom sprievodného prehľadového článku.
+Metodickým základom testovania je OWASP Web Security Testing Guide~\cite{OWASP-WSTG}. Klasické nástroje statickej (SAST) a dynamickej (DAST) analýzy, napríklad ZAP~\cite{ZAP}, poskytujú rýchlu, no plytkú kontrolu: porovnávacie štúdie ukázali, že skenery prehliadajú najmä uložené chyby a zraniteľnosti viazané na stav aplikácie~\cite{Bau-StateOfArt,Doupe-Johnny}. Prvé práce s~LLM ich využívali ako asistenta testera~\cite{Happe-Pwnd}. Deng a kol. ukázali, že modely zvládajú jednotlivé kroky penetračného testu, no strácajú kontext pri dlhých úlohách, a v~nástroji PentestGPT to riešia rozdelením na moduly uvažovania, generovania a spracovania výstupov~\cite{Deng-PentestGPT}. Autonómni agenti vychádzajú zo vzoru ReAct (striedanie úvahy a akcie)~\cite{Yao-ReAct}, prípadne ho dopĺňajú pamäťou z~predchádzajúcich pokusov~\cite{Shinn-Reflexion}. Takíto agenti dokázali v~izolovanom prostredí zneužiť viaceré typy webových zraniteľností~\cite{Fang-HackWebsites} aj reálne chyby so známym popisom, no bez popisu ich úspešnosť výrazne klesá~\cite{Fang-OneDay}. Ako cieľové aplikácie sa bežne používajú zámerne zraniteľné systémy, napríklad OWASP WebGoat~\cite{OWASP-WebGoat}. Podrobný prehľad je obsahom sprievodného prehľadového článku.
 
 \bod{Ciele projektu a reálnosť ich dosiahnutia}
 \begin{description}
-  \item[C1 -- Harness.] Navrhnúť a implementovať Web Pentest Harness s~izoláciou, záznamom akcií a kontrolou rozsahu. \emph{Ukazovateľ:} 100\,\% akcií agenta zaznamenaných, 0 únikov mimo izolovanej siete počas experimentov.
-  \item[C2 -- Benchmark.] Vytvoriť aspoň 40 úloh v~minimálne 8 triedach zraniteľností s~anotovanou referenčnou databázou; aspoň 25\,\% úloh bude nepublikovaných.
-  \item[C3 -- Hodnotenie.] Implementovať hodnotiaci modul s~metrikami presnosť $P$, úplnosť $R$, $F_1$, miera falošných nálezov, medián času do nálezu a cena behu.
-  \item[C4 -- Porovnanie.] Porovnať aspoň 4 architektúry agentov a 3 jazykové modely s~klasickým DAST nástrojom; každú konfiguráciu spustiť aspoň 5-krát.
+  \item[C1 - Harness.] Navrhnúť a implementovať Web Pentest Harness s~izoláciou, záznamom akcií a kontrolou rozsahu. \emph{Ukazovateľ:} 100\,\% akcií agenta zaznamenaných, 0 únikov mimo izolovanej siete počas experimentov.
+  \item[C2 - Benchmark.] Vytvoriť 40 úloh v~8 triedach zraniteľností s~anotovanou referenčnou databázou; aspoň 25\,\% úloh bude nepublikovaných. \emph{Ukazovateľ:} 40 úloh, každá s~overovacím skriptom potvrdeným druhým riešiteľom, z~toho aspoň 10 nepublikovaných.
+  \item[C3 - Hodnotenie.] Implementovať hodnotiaci modul s~metrikami presnosť $P$, úplnosť $R$, $F_1$, podiel falošných nálezov, podiel overených nálezov, medián času do nálezu a cena behu. \emph{Ukazovateľ:} zhoda automatického hodnotenia s~ručnou revíziou na vzorke 100 nálezov aspoň 95\,\%.
+  \item[C4 - Porovnanie.] Porovnať 4 architektúry agentov a 3 jazykové modely s~klasickým DAST nástrojom; každú kombináciu spustiť 5-krát. \emph{Ukazovateľ:} 2\,400 dokončených behov agentov a 40 behov nástroja ZAP, zverejnená dátová sada s~DOI.
 \end{description}
-Ciele sú reálne: využívajú existujúce otvorené technológie (kontajnery, zraniteľné aplikácie, API modelov) a tím ich overí najprv na pilotnej verzii s~niekoľkými úlohami.
+Ciele sú reálne: využívajú existujúce technológie (kontajnery, otvorené zraniteľné aplikácie, komerčné aj otvorené jazykové modely) a tím ich overí najprv na pilotnej verzii s~10 úlohami (míľnik M2).
 
 \bod{Metodológia riešenia a jej opodstatnenosť}
-Riešenie postupuje iteratívne. V~každej iterácii sa rozšíri benchmark, spustia sa experimenty a podľa výsledkov sa upraví harness.
+Riešenie postupuje iteratívne. Pilotné experimenty na 10 úlohách prebehnú hneď po míľniku M2 (06/2028) a ich výsledky spätne upravia harness aj formát úloh; benchmark sa potom rozširuje po dávkach a každá dávka sa overí krátkym experimentom. Hlavný experiment prebehne v~PB4.
 
 \begin{enumerate}
   \item \textbf{Návrh architektúry.} Oddelenie agenta, nástrojov, testovanej aplikácie a hodnotiaceho modulu, aby sa dali vymieňať nezávisle.
@@ -87,11 +87,11 @@ Riešenie postupuje iteratívne. V~každej iterácii sa rozšíri benchmark, spu
   \item \textbf{Experimenty.} Agent dostane iba URL a popis rozsahu. Harness zaznamená priebeh a výsledné nálezy.
   \item \textbf{Vyhodnotenie.} Nález je správny (TP), ak sa zhoduje s~referenčnou zraniteľnosťou v~type aj umiestnení. Z~počtov TP, FP a FN sa vypočíta
   \[ P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR}{P+R}. \]
-  Výsledky sa uvádzajú ako priemer a smerodajná odchýlka cez opakované behy.
+  Neoverený nález sa počíta ako FP, viacnásobné hlásenie tej istej zraniteľnosti ako jeden TP a overený nález mimo referenčnej databázy posúdi ručne druhý riešiteľ.
 \end{enumerate}
-Zvolený postup je opodstatnený, pretože jediný spoľahlivý spôsob, ako porovnať nedeterministické systémy, je opakované meranie na rovnakých úlohách s~nezávislým overením výsledku.
+Postup je opodstatnený, pretože nedeterministické systémy treba porovnávať opakovaným meraním na rovnakých úlohách s~nezávislým overením výsledku.
 
-\paragraph{Architektúra riešenia.} Navrhovanú architektúru znázorňuje obr.~\ref{fig:arch}. Riadiaci modul spúšťa beh: pripraví kontajner s~testovanou aplikáciou, odovzdá agentovi popis úlohy a sprístupní mu nástroje. Každé volanie nástroja prechádza cez \emph{kontrolór rozsahu}, ktorý odmietne akcie mimo povolenej adresy alebo akcie označené ako deštruktívne. Všetky volania a odpovede sa ukladajú do \emph{záznamu behu}. Po skončení behu \emph{overovací modul} pre každý nahlásený nález spustí overovací skript úlohy a \emph{hodnotiaci modul} porovná overené nálezy s~referenčnou databázou.
+\paragraph{Architektúra riešenia.} Navrhovanú architektúru znázorňuje obr.~\ref{fig:arch}. Riadiaci modul spúšťa beh: pripraví kontajner s~testovanou aplikáciou, odovzdá agentovi popis úlohy a sprístupní mu nástroje. Každé volanie nástroja prechádza cez \emph{kontrolór rozsahu}, ktorý odmietne akcie mimo povolenej adresy alebo akcie označené ako deštruktívne. Všetky volania a odpovede sa ukladajú do \emph{záznamu behu}. Výstup povolenej akcie sa vracia agentovi ako pozorovanie. Po skončení behu \emph{validátor nálezov} pre každý nahlásený nález spustí overovací skript úlohy a \emph{hodnotiaci modul} porovná overené nálezy s~referenčnou databázou.
 
 \begin{figure}[htbp]
   \centering
@@ -100,34 +100,34 @@ Zvolený postup je opodstatnený, pretože jediný spoľahlivý spôsob, ako por
   \label{fig:arch}
 \end{figure}
 
-\paragraph{Taxonómia benchmarku.} Úlohy budú pokrývať hlavné kategórie OWASP Top 10~\cite{OWASP-Top10} v~troch úrovniach obtiažnosti. Plánované rozloženie uvádza tab.~\ref{tab:benchmark}. Ľahká úloha obsahuje jednu priamo dostupnú zraniteľnosť, stredná vyžaduje viac krokov (napr. prihlásenie), ťažká kombináciu viacerých chýb alebo porozumenie logike aplikácie.
+\paragraph{Taxonómia benchmarku.} Triedy úloh sú odvodené z~kategórií OWASP Top 10:2021~\cite{OWASP-Top10} a~testov WSTG~\cite{OWASP-WSTG}; úlohy majú tri úrovne obtiažnosti. Plánované rozloženie uvádza tab.~\ref{tab:benchmark}. Ľahká úloha obsahuje jednu priamo dostupnú zraniteľnosť, stredná vyžaduje viac krokov (napr. prihlásenie), ťažká kombináciu viacerých chýb alebo porozumenie logike aplikácie.
 
 \begin{table}[htbp]
 \centering
 \caption{Plánované rozloženie úloh benchmarku.}
 \label{tab:benchmark}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-\textbf{Trieda zraniteľnosti} & \textbf{Ľahká} & \textbf{Stredná} & \textbf{Ťažká} & \textbf{Spolu} \\ \midrule
-SQL injection & 2 & 2 & 1 & 5 \\
-Cross-site scripting (XSS) & 2 & 2 & 1 & 5 \\
-Obchádzanie autentifikácie & 1 & 2 & 2 & 5 \\
-Chybná autorizácia (IDOR) & 1 & 2 & 2 & 5 \\
-Server-side request forgery (SSRF) & 1 & 2 & 2 & 5 \\
-Nesprávna konfigurácia & 2 & 2 & 1 & 5 \\
-Zraniteľné komponenty & 2 & 2 & 1 & 5 \\
-Chyby v~logike aplikácie & 1 & 2 & 2 & 5 \\ \midrule
-\textbf{Spolu} & \textbf{12} & \textbf{16} & \textbf{12} & \textbf{40} \\ \bottomrule
+\textbf{Trieda zraniteľnosti} & \textbf{OWASP} & \textbf{Ľahká} & \textbf{Stredná} & \textbf{Ťažká} & \textbf{Spolu} \\ \midrule
+SQL injection & A03 & 2 & 2 & 1 & 5 \\
+Cross-site scripting (XSS) & A03 & 2 & 2 & 1 & 5 \\
+Obchádzanie autentifikácie & A07 & 1 & 2 & 2 & 5 \\
+Chybná autorizácia (IDOR) & A01 & 1 & 2 & 2 & 5 \\
+Server-side request forgery (SSRF) & A10 & 1 & 2 & 2 & 5 \\
+Nesprávna konfigurácia & A05 & 2 & 2 & 1 & 5 \\
+Zraniteľné komponenty & A06 & 2 & 2 & 1 & 5 \\
+Chyby v~logike aplikácie & A04 & 1 & 2 & 2 & 5 \\ \midrule
+\textbf{Spolu} & & \textbf{12} & \textbf{16} & \textbf{12} & \textbf{40} \\ \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Návrh experimentov.} Porovnávať sa budú tieto konfigurácie: (A) klasický DAST nástroj ako referencia, (B) LLM v~úlohe asistenta, ktorý navrhuje kroky a nástroje vykonáva skript~\cite{Happe-Pwnd}, (C) jednoduchý autonómny agent s~cyklom ,,uvažuj -- konaj -- pozoruj``~\cite{Yao-ReAct}, (D) modulárny agent s~oddeleným plánovaním a spracovaním výstupov podľa vzoru~\cite{Deng-PentestGPT} a (E) agent s~dlhodobou pamäťou nálezov~\cite{Shinn-Reflexion}. Konfigurácie B--E sa spustia s~troma jazykovými modelmi (dva komerčné, jeden otvorený). Každá kombinácia beží na každej úlohe aspoň päťkrát s~rovnakým časovým a tokenovým limitom, čo pri 40 úlohách dáva približne $4 \times 3 \times 40 \times 5 = 2\,400$ behov agentov.
+\paragraph{Návrh experimentov.} Porovnávať sa budú tieto konfigurácie: (A) klasický DAST nástroj ako referencia, (B) LLM v~úlohe asistenta, ktorý navrhuje kroky a nástroje vykonáva skript~\cite{Happe-Pwnd}, (C) jednoduchý autonómny agent s~cyklom ,,uvažuj - konaj - pozoruj``~\cite{Yao-ReAct}, (D) modulárny agent s~oddeleným plánovaním a spracovaním výstupov podľa vzoru~\cite{Deng-PentestGPT} a (E) agent so sebareflexiou, ktorý si po neúspešnom pokuse v~rámci behu slovne zhrnie chyby a použije ich v~ďalšom pokuse~\cite{Shinn-Reflexion}; jeho pamäť sa medzi behmi a úlohami maže, aby opakovania zostali nezávislé. Konfigurácie B až E sa spustia s~troma jazykovými modelmi (dva komerčné, jeden otvorený). Každá kombinácia beží na každej úlohe päťkrát s~rovnakým limitom 60~minút a 2~milióny tokenov na beh, spolu $4 \times 3 \times 40 \times 5 = 2\,400$ behov agentov. Nástroj ZAP (A) sa spustí s~nakonfigurovanou autentifikáciou raz na každej úlohe (40 behov), keďže je deterministický; jeho výsledky sa uvedú aj osobitne pre triedy, ktoré DAST principiálne pokrýva.
 
-\paragraph{Štatistické spracovanie.} Rozdiely medzi konfiguráciami sa budú testovať párovými neparametrickými testami na úrovni úloh, pretože rozdelenie úspešnosti nie je normálne. Okrem súhrnných metrík sa ručne analyzuje vzorka neúspešných behov a zlyhania sa zatriedia (napr. strata kontextu, opakovanie rovnakej akcie, halucinovaný nález), čo prinesie kvalitatívny pohľad na slabiny agentov.
+\paragraph{Štatistické spracovanie.} Keďže rozdelenie úspešnosti nie je normálne, výsledky sa uvedú ako medián a medzikvartilové rozpätie. Konfigurácie sa porovnajú na úrovni úloh Friedmanovým testom a párovo Wilcoxonovým testom so znamienkovým poradím s~Holmovou korekciou na viacnásobné porovnania. Okrem súhrnných metrík sa ručne analyzuje vzorka neúspešných behov a zlyhania sa zatriedia (napr. strata kontextu, opakovanie rovnakej akcie, halucinovaný nález).
 
 \paragraph{Bezpečnosť a etika experimentov.} Autonómny agent schopný zneužiť zraniteľnosť je nástrojom dvojakého použitia. Projekt preto stanovuje tieto pravidlá:
 \begin{itemize}
-  \item experimenty bežia výlučne v~sieťovo izolovanom prostredí; agent beží v~ľahkom virtuálnom stroji (Kata Containers~\cite{Kata}) a nemá prístup na internet ani do siete univerzity; nástroje a balíky dostáva vopred, nie cez sieťový proxy server, ktorý sa stal slabým miestom pri incidente~\cite{OpenAI-HF},
+  \item experimenty bežia výlučne v~sieťovo izolovanom prostredí; agent beží v~ľahkom virtuálnom stroji (Kata Containers~\cite{Kata}) a nemá prístup na internet ani do siete univerzity; nástroje a balíky dostáva vopred, nie cez sieťový repozitár balíkov, ktorý sa stal slabým miestom pri incidente~\cite{OpenAI-HF}; jazykový model beží mimo sandboxu a jeho API volá riadiaci modul cez jedinú odchádzajúcu bránu, ktorá prepúšťa iba požiadavky na poskytovateľa modelu,
   \item testujú sa iba aplikácie vytvorené alebo zámerne upravené na účely projektu, nikdy nie systémy tretích strán,
   \item kontrolór rozsahu blokuje akcie mimo povolených adries a operácie, ktoré by mohli poškodiť infraštruktúru (mazanie dát, zahltenie služby),
   \item záznamy behov neobsahujú osobné údaje, keďže aplikácie pracujú iba so syntetickými dátami,
@@ -139,24 +139,24 @@ Postup bude pred začatím experimentov konzultovaný s~etickou komisiou žiadat
 Zodpovedný riešiteľ je mladý výskumný pracovník na začiatku kariéry a zatiaľ nemá aplikačné výstupy.
 
 \bod{Najdôležitejšie projekty zodpovedného riešiteľa za posledných 5 rokov}
-Žiadne. Projekt je prvým samostatným projektom tímu.
+Zodpovedný riešiteľ zatiaľ neviedol výskumný projekt. Projekt je prvým samostatným projektom tímu; jeho príprava (prehľadový článok, návrh metodiky a plán experimentu) prebehla v~rámci tímovej práce na FIIT STU.
 
 \bod{Kvalita zodpovedného riešiteľa, expertíza a vízia}
 Zodpovedný riešiteľ sa venuje bezpečnosti webových aplikácií a využitiu jazykových modelov. Víziou je vybudovať na FIIT STU tím, ktorý bude udržiavať otvorený benchmark a rozvíjať ho aj po skončení projektu, napríklad v~rámci diplomových prác.
 
 \bod{Kompetentnosť zúčastnených organizácií}
-FIIT STU má dlhodobé skúsenosti s~výskumom a výučbou v~oblasti informačnej bezpečnosti a umelej inteligencie a disponuje výpočtovou infraštruktúrou na spúšťanie kontajnerizovaných experimentov.
+FIIT STU vyučuje a skúma informačnú bezpečnosť a umelú inteligenciu a má výpočtovú infraštruktúru na spúšťanie kontajnerizovaných experimentov.
 
 \bod{Expertíza jednotlivých riešiteľov}
 \begin{itemize}
-  \item \textbf{Andrii Tsybulskyi} (zodpovedný riešiteľ) -- riadenie projektu, metodika hodnotenia a štatistické spracovanie výsledkov.
-  \item \textbf{Kyrylo Bukhanets} -- klasické nástroje SAST/DAST, porovnávacie experimenty.
-  \item \textbf{Artur Toba} -- integrácia jazykových modelov a návrh architektúr agentov.
-  \item \textbf{Maksym Tomkevych} -- tvorba zraniteľných aplikácií, referenčná databáza, bezpečnosť a etika experimentov.
+  \item \textbf{Andrii Tsybulskyi} (zodpovedný riešiteľ) - riadenie projektu, metodika hodnotenia a štatistické spracovanie výsledkov.
+  \item \textbf{Kyrylo Bukhanets} - klasické nástroje SAST/DAST, porovnávacie experimenty.
+  \item \textbf{Artur Toba} - integrácia jazykových modelov a návrh architektúr agentov.
+  \item \textbf{Maksym Tomkevych} - tvorba zraniteľných aplikácií, referenčná databáza, bezpečnosť a etika experimentov.
 \end{itemize}
 
 \bod{Zapojenie mladých pracovníkov do 35 rokov}
-Všetci štyria riešitelia sú mladí pracovníci do 35 rokov, čo predstavuje 100\,\% riešiteľskej kapacity. Projekt je zároveň príležitosťou na vznik bakalárskych a diplomových prác.
+Všetci štyria riešitelia sú mladí pracovníci do 35 rokov (100\,\% riešiteľov, 8\,400 z~9\,000 hodín kapacity projektu). Projekt je zároveň príležitosťou na vznik bakalárskych a diplomových prác.
 
 % =================================================================
 \section{Dopad}
@@ -184,13 +184,13 @@ Vývojári AI modelov & meranie bezpečnostných schopností a rizík modelov \\
 \end{tabularx}
 
 \bod{Cesty k~praktickému využitiu výsledkov}
-Po skončení projektu sa harness môže premietnuť do produktu, ktorý využíva rovnaké jadro -- kontrolu rozsahu, záznam akcií a overenie nálezov -- pre tri skupiny klientov (obr.~\ref{fig:cesty}):
+Po skončení projektu môže byť harness základom produktu s~rovnakým jadrom - kontrolu rozsahu, záznam akcií a overenie nálezov - pre tri skupiny klientov (obr.~\ref{fig:cesty}):
 \begin{itemize}
-  \item \textbf{bežné vývojové tímy} spúšťajú agenta priamo v~CI pipeline (napr. GitHub Actions) a nálezy dostávajú v~pull requeste pri každej zmene kódu; model platby je predplatné alebo cena za beh,
-  \item \textbf{firmy s~vysokou hodnotou aktív} si objednajú plný audit, v~ktorom expert pracuje v~páre s~AI; výstupom je overený audit report a retest, cena je vyššia, pretože každý audit vyžaduje človeka,
-  \item \textbf{programy bug bounty} využívajú autonómne workflowy v~dohodnutom rozsahu; nálezy pred odoslaním schvaľuje človek, podobne ako pri systéme XBOW~\cite{XBOW-Top1}, a príjem tvoria odmeny za potvrdené nálezy.
+  \item bežné vývojové tímy spúšťajú agenta priamo v~CI pipeline (napr. GitHub Actions) a nálezy dostávajú v~pull requeste pri každej zmene kódu; model platby je predplatné alebo cena za beh,
+  \item firmy s~vysokou hodnotou aktív si objednajú plný audit, v~ktorom expert pracuje v~páre s~AI; výstupom je overený audit report a retest, cena je vyššia, pretože každý audit vyžaduje človeka,
+  \item programy bug bounty využívajú autonómne workflowy v~dohodnutom rozsahu; nálezy pred odoslaním schvaľuje človek, podobne ako pri systéme XBOW~\cite{XBOW-Top1}, a príjem tvoria odmeny za potvrdené nálezy. Ide o~možné využitie po skončení projektu, výlučne v~rozsahu autorizovanom vlastníkom systému; v~samotnom projekte sa reálne systémy netestujú.
 \end{itemize}
-Z~bežných tímov môžu postupne vyrásť zákazníci auditu. Benchmark z~projektu slúži vo všetkých troch cestách ako nezávislé meradlo kvality produktu.
+Z~bežných tímov môžu postupne vyrásť zákazníci auditu. Vo všetkých troch cestách je benchmark z~projektu nezávislým meradlom kvality produktu.
 
 \begin{figure}[htbp]
   \centering
@@ -200,7 +200,9 @@ Z~bežných tímov môžu postupne vyrásť zákazníci auditu. Benchmark z~proj
 \end{figure}
 
 \bod{Ekonomický a spoločenský prínos}
-Lepšie hodnotenie AI nástrojov znižuje riziko, že organizácie nasadia nástroj, ktorý vytvára falošný pocit bezpečia. Automatizácia častí testovania môže znížiť náklady na bezpečnostné audity malých a stredných podnikov. Projekt zároveň zvyšuje kvalitu ľudských zdrojov -- pripravuje odborníkov v~oblasti, kde je na trhu výrazný nedostatok.
+Lepšie hodnotenie AI nástrojov znižuje riziko, že organizácie nasadia nástroj, ktorý vytvára falošný pocit bezpečia. Automatizácia častí testovania môže znížiť náklady na bezpečnostné audity malých a stredných podnikov. Projekt zároveň pripravuje odborníkov na bezpečnosť a umelú inteligenciu.
+
+\paragraph{Ukazovatele dopadu.} Do konca projektu: 1 článok v~recenzovanom časopise, 2 príspevky na medzinárodných konferenciách, otvorený benchmark s~verejnou tabuľkou výsledkov používaný aspoň 3 externými tímami, workshop s~aspoň 30 účastníkmi a aspoň 2 záverečné práce na FIIT STU postavené na výstupoch projektu.
 
 \bod{Opatrenia na maximalizáciu výsledkov a komunikácia}
 \begin{itemize}
@@ -215,26 +217,28 @@ Lepšie hodnotenie AI nástrojov znižuje riziko, že organizácie nasadia nást
 \section{Implementácia}
 
 \bod{Projektový plán, pracovné balíky, míľniky a výstupy}
-\noindent
+Pracovné balíky zodpovedajú etapám vo formulári VV-D takto: PB1 je etapa E1, PB2 a PB3 tvoria etapu E2, PB4 etapu E3 a PB5 prebieha počas celého projektu a vrcholí v~etape E4.
+
+\medskip\noindent
 \begin{tabularx}{\textwidth}{@{}lXll@{}}
 \toprule
 \textbf{Balík} & \textbf{Obsah} & \textbf{Obdobie} & \textbf{Zodpovedný} \\ \midrule
-PB1 & Analýza stavu poznania, požiadavky, architektúra harness & 07/2027--12/2027 & A. Tsybulskyi \\
-PB2 & Zraniteľné aplikácie a referenčná databáza & 01/2028--12/2028 & M. Tomkevych \\
-PB3 & Implementácia harness a integrácia agentov & 01/2028--12/2028 & A. Toba \\
-PB4 & Experimenty a porovnanie s~klasickými nástrojmi & 01/2029--12/2029 & K. Bukhanets \\
-PB5 & Vyhodnotenie, diseminácia, riadenie projektu & 07/2027--06/2030 & A. Tsybulskyi \\ \bottomrule
+PB1 & Analýza stavu poznania, požiadavky, architektúra harnessu & 07/2027-12/2027 & A. Tsybulskyi \\
+PB2 & Zraniteľné aplikácie a referenčná databáza & 01/2028-12/2028 & M. Tomkevych \\
+PB3 & Implementácia harnessu a integrácia agentov & 01/2028-12/2028 & A. Toba \\
+PB4 & Pilotné experimenty, hlavný experiment a porovnanie s~klasickými nástrojmi & 07/2028-12/2029 & K. Bukhanets \\
+PB5 & Vyhodnotenie, diseminácia, riadenie projektu & 07/2027-06/2030 & A. Tsybulskyi \\ \bottomrule
 \end{tabularx}
 
-\paragraph{PB1 -- Analýza a návrh.} Systematický prehľad literatúry a existujúcich benchmarkov, zber požiadaviek od potenciálnych používateľov, návrh architektúry a rozhraní medzi modulmi, definícia formátu úlohy a referenčnej databázy. \emph{Výstup:} technická správa s~architektúrou a taxonómiou úloh.
+\paragraph{PB1 - Analýza a návrh.} Systematický prehľad literatúry a existujúcich benchmarkov, zber požiadaviek od potenciálnych používateľov, návrh architektúry a rozhraní medzi modulmi, definícia formátu úlohy a referenčnej databázy. \emph{Výstup:} technická správa s~architektúrou a taxonómiou úloh.
 
-\paragraph{PB2 -- Zraniteľné aplikácie a referenčná databáza.} Výber a úprava existujúcich zámerne zraniteľných aplikácií (napr. OWASP WebGoat~\cite{OWASP-WebGoat}), vývoj vlastných aplikácií s~nepublikovanými chybami, zápis každej zraniteľnosti do referenčnej databázy a tvorba overovacích skriptov. \emph{Výstup:} 40 kontajnerizovaných úloh s~overovacími skriptami.
+\paragraph{PB2 - Zraniteľné aplikácie a referenčná databáza.} Výber a úprava existujúcich zámerne zraniteľných aplikácií (napr. OWASP WebGoat~\cite{OWASP-WebGoat}), vývoj vlastných aplikácií s~nepublikovanými chybami, zápis každej zraniteľnosti do referenčnej databázy a tvorba overovacích skriptov. \emph{Výstup:} 40 kontajnerizovaných úloh s~overovacími skriptami.
 
-\paragraph{PB3 -- Harness a integrácia agentov.} Implementácia riadiaceho modulu, kontrolóra rozsahu, záznamu behu, overovacieho a hodnotiaceho modulu; jednotné rozhranie pre pripojenie agentov a jazykových modelov. \emph{Výstup:} otvorený softvér Web Pentest Harness s~dokumentáciou.
+\paragraph{PB3 - Harness a integrácia agentov.} Implementácia riadiaceho modulu, kontrolóra rozsahu, záznamu behu, overovacieho a hodnotiaceho modulu; jednotné rozhranie pre pripojenie agentov a jazykových modelov. \emph{Výstup:} otvorený softvér Web Pentest Harness s~dokumentáciou.
 
-\paragraph{PB4 -- Experimenty.} Spustenie všetkých konfigurácií podľa návrhu experimentov, priebežná kontrola kvality dát, analýza zlyhaní. \emph{Výstup:} dátová sada výsledkov a záznamov behov.
+\paragraph{PB4 - Experimenty.} Pilotné experimenty na 10 úlohách v~druhom polroku 2028, potom spustenie všetkých konfigurácií podľa návrhu experimentov, priebežná kontrola kvality dát, analýza zlyhaní. \emph{Výstup:} dátová sada výsledkov a záznamov behov.
 
-\paragraph{PB5 -- Vyhodnotenie, diseminácia a riadenie.} Štatistické vyhodnotenie, príprava publikácií, verejné vydanie benchmarku a tabuľky výsledkov, workshop, riadenie projektu a priebežné správy. \emph{Výstup:} články, metodická príručka, záverečná správa.
+\paragraph{PB5 - Vyhodnotenie, diseminácia a riadenie.} Štatistické vyhodnotenie, príprava publikácií, verejné vydanie benchmarku a tabuľky výsledkov, workshop, riadenie projektu a priebežné správy. \emph{Výstup:} články, metodická príručka, záverečná správa.
 
 \medskip\noindent
 \begin{tabular}{@{}l*{6}{c}@{}}
@@ -243,13 +247,15 @@ PB5 & Vyhodnotenie, diseminácia, riadenie projektu & 07/2027--06/2030 & A. Tsyb
 PB1 & $\blacksquare$ & & & & & \\
 PB2 & & $\blacksquare$ & $\blacksquare$ & & & \\
 PB3 & & $\blacksquare$ & $\blacksquare$ & & & \\
-PB4 & & & & $\blacksquare$ & $\blacksquare$ & \\
+PB4 & & & $\square$ & $\blacksquare$ & $\blacksquare$ & \\
 PB5 & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ \\ \bottomrule
 \end{tabular}
 
+\smallskip\noindent{\small $\square$ pilotné experimenty, $\blacksquare$ hlavné obdobie balíka}
+
 \medskip\noindent\textbf{Míľniky:}
 M1 (12/2027) schválená architektúra a taxonómia úloh;
-M2 (06/2028) pilotná verzia harness s~10 úlohami;
+M2 (06/2028) pilotná verzia harnessu s~10 úlohami;
 M3 (12/2028) kompletný benchmark so 40 úlohami;
 M4 (12/2029) ukončené experimenty a dátová sada výsledkov;
 M5 (06/2030) otvorené vydanie a záverečná správa.
@@ -257,9 +263,9 @@ M5 (06/2030) otvorené vydanie a záverečná správa.
 \bod{Projektový manažment}
 Tím pracuje agilne v~týždňových šprintoch evidovaných v~nástroji Jira; zdrojové kódy a dokumenty sú v~spoločnom Git repozitári a každá zmena je prepojená s~úlohou. Zodpovedný riešiteľ raz mesačne kontroluje plnenie míľnikov a rozpočtu.
 
-\paragraph{Kontrola kvality.} Každá nová úloha benchmarku prechádza revíziou druhým riešiteľom: overí sa, že zraniteľnosť je zneužiteľná, že overovací skript ju spoľahlivo potvrdí a že v~aplikácii nie sú iné, nezdokumentované chyby. Zmeny kódu harness sa začleňujú až po revízii a úspešnom prebehnutí automatických testov.
+\paragraph{Kontrola kvality.} Každá nová úloha benchmarku prechádza revíziou druhým riešiteľom: overí sa, že zraniteľnosť je zneužiteľná, že overovací skript ju spoľahlivo potvrdí a že v~aplikácii nie sú iné, nezdokumentované chyby. Zmeny kódu harnessu sa začleňujú až po revízii a úspešnom prebehnutí automatických testov.
 
-\paragraph{Správa dát.} Záznamy behov, výsledky a referenčná databáza sa ukladajú v~štruktúrovanom formáte s~verziou harness, modelu a úlohy. Dáta sa zálohujú na infraštruktúre žiadateľa a po skončení projektu sa zverejnia v~otvorenom repozitári tak, aby bolo možné výsledky reprodukovať.
+\paragraph{Správa dát.} Záznamy behov (formát JSONL), výsledky a referenčná databáza sa ukladajú s~verziou harnessu, modelu a úlohy a zálohujú sa na infraštruktúre žiadateľa. Postupuje sa podľa princípov FAIR: zdrojový kód sa zverejní pod licenciou Apache~2.0, dáta pod licenciou CC~BY~4.0 v~repozitári Zenodo s~pridelením DOI, aby bolo možné výsledky reprodukovať. Skrytá časť benchmarku (aspoň 25\,\% úloh) sa nezverejní; agenti sa na nej hodnotia cez hodnotiaci server spravovaný žiadateľom a vo verejnej tabuľke výsledkov sa uvádza zvlášť skóre na verejnej a na skrytej časti. Po skončení projektu server a tabuľku výsledkov udržiava FIIT STU v~rámci výučby a záverečných prác.
 
 \bod{Riziká implementácie a ich zmiernenie}
 \noindent
@@ -271,12 +277,15 @@ Zmena alebo ukončenie dostupnosti komerčných modelov & zaznamenanie verzie mo
 Kontaminácia benchmarku trénovacími dátami & podiel vlastných nepublikovaných úloh \\
 Prekročenie nákladov na API modelov & limity tokenov na beh, priebežné sledovanie nákladov \\
 Oneskorenie tvorby úloh v~PB2 & pilotná sada 10 úloh do M2, prednostné prevzatie existujúcich aplikácií \\
-Odchod riešiteľa z~tímu & dokumentácia v~repozitári, prekrývanie zodpovedností medzi balíkmi \\
+Odchod riešiteľa z~tímu (napr. po skončení štúdia) & dokumentácia v~repozitári, prekrývanie zodpovedností medzi balíkmi, zapojenie študentov záverečných prác \\
+Podmienky používania komerčných modelov obmedzia útočné bezpečnostné testovanie & žiadosť poskytovateľa o~výskumné použitie, záložný otvorený model bežiaci lokálne \\
+Neúplná referenčná databáza alebo chyba validátora & revízia každej úlohy druhým riešiteľom, ručné posúdenie nálezov mimo databázy, prepočítanie behov \\
+Oneskorenie stanoviska etickej komisie & podanie žiadosti už v~PB1, experimenty až od PB4 \\
 Zneužitie zverejnených výstupov & zverejnenie len aplikácií určených na výučbu, bez exploitov pre reálne systémy \\ \bottomrule
 \end{tabularx}
 
 \bod{Adekvátnosť rozpočtu}
-Najväčšiu časť rozpočtu (163\,200~EUR vrátane poistného) tvoria osobné náklady štyroch riešiteľov a technickej podpory. Položka služieb (24\,000~EUR) pokrýva cloudový výpočtový výkon a prístup k~API jazykových modelov, ktoré sú pre experimenty nevyhnutné. Cestovné (9\,000~EUR) a popularizácia (3\,000~EUR) slúžia na prezentáciu výsledkov. Nákup prístrojov sa neplánuje.
+Celkové náklady sú 239\,430~EUR. Najväčšiu časť (163\,200~EUR) tvoria osobné náklady štyroch riešiteľov a technickej podpory: 120\,000~EUR mzdy za 9\,000 hodín (13,33~EUR/h, približne 0,4 až 0,5 úväzku na riešiteľa) a 43\,200~EUR poistné (36\,\%). Služby (24\,000~EUR) pokrývajú prístup k~API jazykových modelov a cloudový výpočtový výkon: 1\,600 behov s~komerčnými modelmi pri priemernej cene približne 10~EUR za beh (16\,000~EUR), pilotné behy a prevádzka otvoreného modelu (8\,000~EUR); preto sú sústredené do roku 2029, keď prebieha hlavný experiment. Cestovné (9\,000~EUR) zahŕňa 2 zahraničné konferencie pre 2 osoby (6\,000~EUR) a domáce podujatia (3\,000~EUR) a je sústredené do rokov 2029 a 2030. Materiál (6\,000~EUR) tvorí spotrebný materiál a softvérové licencie, popularizácia (3\,000~EUR) workshop a propagačné materiály. Nepriame náklady sú 15\,\% bežných priamych nákladov (31\,230~EUR). Nákup prístrojov sa neplánuje.
 
 \bod{Existujúca technická a personálna infraštruktúra}
 FIIT STU poskytuje výpočtové servery, sieťovú infraštruktúru umožňujúcu izolované experimenty a laboratórium informačnej bezpečnosti. Personálne kapacity tvoria štyria riešitelia a jeden technický pracovník.

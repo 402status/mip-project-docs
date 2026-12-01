@@ -1,3 +1,23 @@
+commit df734324d1a48611ceeb550fd3b778dc0d0c7d5e
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Tue Dec 1 17:37:51 2026 +0100
+
+    MIP-14 Oprava po nezavislej kontrole
+    
+    - citlivejsie diagramy: architektura prerobena na zvisle rozlozenie, vacsie pismo, diagram priebehu na samostatnej strane
+    - styl plainhyph.bst: rozsahy stran v literature so spojovnikom
+    - VV-F: mapovanie PB4 na etapy, TRL metodiky, formulacia rizika, uvazky
+    - VV-A1: evidencne cislo pridelí APVV, pocet behov ZAP
+    - odstraneny nepouzity zdroj UMLet (diagram vznikol v Graphvize)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 6617c555334d72ce1e7c5dc8945f2c4be63cda2e
+Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
+Date:   Tue Dec 1 17:01:49 2026 +0100
+
+    MIP-16 Aktualizacia git_log.txt
+
 commit db5e17be61cb8b5158e17bc1d590bb8641f075c7
 Author: Andrii Tsybulskyi <xtribulskyi@stuba.sk>
 Date:   Tue Dec 1 17:01:41 2026 +0100
